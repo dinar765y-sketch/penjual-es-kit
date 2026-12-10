@@ -155,22 +155,22 @@ const noteTex = (col: string, val: string) => (g: G, w: number, h: number) => {
 };
 // ---------- shared props ----------
 const Birds: React.FC<{f: number}> = ({f}) => (<group>
-  {[-1.8, -0.5, 1.1].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.03 + i * 2) * 0.22, 3.55 + i * 0.22, -2.7]}>
-    <B c="#3a2a1a" p={[-0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, 0.45 + Math.sin(f * 0.35 + i) * 0.2]} />
-    <B c="#3a2a1a" p={[0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, -0.45 - Math.sin(f * 0.35 + i) * 0.2]} />
+  {[-1.8, -0.5, 1.1].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.055 + i * 2) * 0.38, 3.55 + i * 0.22 + Math.sin(f * 0.09 + i) * 0.08, -2.7]}>
+    <B c="#3a2a1a" p={[-0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, 0.45 + Math.sin(f * 0.55 + i) * 0.32]} />
+    <B c="#3a2a1a" p={[0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, -0.45 - Math.sin(f * 0.55 + i) * 0.32]} />
   </group>)}
 </group>);
 const Petals: React.FC<{f: number; n?: number; cols?: string[]}> = ({f, n = 8, cols = [MAGENTA, KUNYIT, '#ffffff']}) => (<group>
-  {Array.from({length: n}, (_, i) => { const u = (f * 0.006 + i / n) % 1;
-    return <S key={i} c={cols[i % cols.length]} p={[-2 + ((i * 0.61 + f * 0.008) % 4), 2.6 - u * 2.3, -0.5 + (i % 3) * 0.5]} s={[0.055, 0.03, 0.02]} r={[0, 0, f * 0.08 + i]} />; })}
+  {Array.from({length: n}, (_, i) => { const u = (f * 0.011 + i / n) % 1;
+    return <S key={i} c={cols[i % cols.length]} p={[-2 + ((i * 0.61 + f * 0.016) % 4), 2.6 - u * 2.3, -0.5 + (i % 3) * 0.5]} s={[0.065, 0.035, 0.02]} r={[0, 0, f * 0.15 + i]} />; })}
 </group>);
 const Steam: React.FC<{p: V; f: number; big?: number}> = ({p, f, big = 1}) => (<group position={p}>
-  {Array.from({length: 6}, (_, i) => { const u = ((f * 0.014 + i / 6) % 1);
-    return <Glow key={i} c="#ffffff" p={[Math.sin(f * 0.07 + i * 2.1) * 0.1 * big, u * 0.6 * big, 0.03]} s={(0.035 + u * 0.09) * big} />; })}
+  {Array.from({length: 6}, (_, i) => { const u = ((f * 0.024 + i / 6) % 1);
+    return <Glow key={i} c="#ffffff" p={[Math.sin(f * 0.12 + i * 2.1) * 0.14 * big, u * 0.7 * big, 0.03]} s={(0.04 + u * 0.11) * big} />; })}
 </group>);
 const Flags: React.FC<{f: number; y?: number}> = ({f, y = 3.0}) => (<group>
   {Array.from({length: 11}, (_, i) => <Cone key={i} c={[MAGENTA, KUNYIT, HIJAU, '#f2761b'][i % 4]}
-    p={[-2.2 + i * 0.44, y - Math.sin(i / 10 * Math.PI) * 0.3, -1.45]} s={[0.16, 0.3, 0.03]} r={[Math.PI, 0, Math.sin(f * 0.1 + i) * 0.18]} />)}
+    p={[-2.2 + i * 0.44, y - Math.sin(i / 10 * Math.PI) * 0.3, -1.45]} s={[0.16, 0.3, 0.03]} r={[Math.PI, 0, Math.sin(f * 0.18 + i) * 0.32]} />)}
 </group>);
 const Tree: React.FC<{p: V; s?: number; c?: string; fruit?: string}> = ({p, s = 1, c = '#1e6a2e', fruit}) => (<group position={p} scale={[s, s, s]}>
   <C c="#6a4526" p={[0, 0.7, 0]} s={[0.14, 1.4, 0.14]} />
@@ -208,7 +208,7 @@ const Hills: React.FC<{c1?: string; c2?: string}> = ({c1 = '#1e6a2e', c2 = '#2f9
   <S c={c2} p={[3.0, 0.4, -2.8]} s={[1.9, 0.9, 0.7]} />
   <S c={c2} p={[0.2, 0.3, -3.0]} s={[2.4, 0.75, 0.6]} />
 </group>);
-const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = UNGU}) => (<group position={p}>
+const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = UNGU}) => (<group position={[p[0] + Math.sin(f * 0.1) * 0.09, p[1], p[2]]} rotation={[0, 0, Math.sin(f * 0.1) * 0.1]}>
   <C c="#2e3138" p={[0, 0.42, 0]} s={[0.025, 0.85, 0.025]} />
   <Cone c={c} p={[0, 0, 0]} s={[0.36, 0.28, 0.36]} />
   <Glow c="#ffd98a" p={[0, -0.14, 0.03]} s={0.13 + 0.012 * Math.sin(f * 0.2)} />
@@ -223,14 +223,14 @@ const Bottle: React.FC<{p: V; s?: number; col: string; label?: string; r?: V}> =
 </group>);
 const BOTTLE_COLS = [KUNYIT, '#e8d8a8', '#e87a1c', '#3a9a4a', '#8a4a1c', '#c22a5a', '#f2c61a', '#5a8a2a'];
 /** bakul: woven basket on grandma's back, 8 colourful bottles swaying */
-const Bakul: React.FC<{p: V; f: number; s?: number; tilt?: number}> = ({p, f, s = 1, tilt = 0}) => (<group position={p} rotation={[0, 0, tilt + Math.sin(f * 0.22) * 0.05]} scale={[s * 0.82, s * 0.82, s * 0.82]}>
+const Bakul: React.FC<{p: V; f: number; s?: number; tilt?: number}> = ({p, f, s = 1, tilt = 0}) => (<group position={p} rotation={[0, 0, tilt + Math.sin(f * 0.32) * 0.09]} scale={[s * 0.82, s * 0.82, s * 0.82]}>
   <C c="#c98d54" p={[0, 0, 0]} s={[0.34, 0.42, 0.3]} />
   <Tor c="#a8703a" p={[0, 0.2, 0]} s={0.33} r={[Math.PI / 2, 0, 0]} />
   <Tor c="#a8703a" p={[0, -0.05, 0]} s={0.335} r={[Math.PI / 2, 0, 0]} />
   <B c={MAGENTA} p={[0, 0.12, 0.3]} s={[0.5, 0.09, 0.03]} />
   {BOTTLE_COLS.map((c, i) => <Bottle key={i} col={c} s={0.6}
-    p={[-0.21 + (i % 4) * 0.14, 0.34 + Math.sin(f * 0.3 + i * 1.7) * 0.025, -0.1 + Math.floor(i / 4) * 0.2]}
-    r={[0, 0, Math.sin(f * 0.26 + i * 2.1) * 0.09]} />)}
+    p={[-0.21 + (i % 4) * 0.14, 0.34 + Math.sin(f * 0.45 + i * 1.7) * 0.045, -0.1 + Math.floor(i / 4) * 0.2]}
+    r={[0, 0, Math.sin(f * 0.4 + i * 2.1) * 0.16]} />)}
 </group>);
 /** magenta selendang sash across grandma's torso */
 const Sash: React.FC<{p: V}> = ({p}) => <B c={MAGENTA} p={p} s={[0.06, 0.42, 0.04]} r={[0, 0, 0.62]} />;
@@ -248,8 +248,8 @@ const Motor: React.FC<{p: V; f: number; dir?: 1 | -1; lean?: number}> = ({p, f, 
   <B c={HIJAU} p={[-0.78, 0.98, 0]} s={[0.52, 0.52, 0.52]} />
   <Sign text="OJOL" p={[-0.78, 0.98, 0.27]} w={0.44} h={0.3} bg={HIJAU_D} />
   <C c="#9aa2ae" p={[-0.62, 0.34, 0.14]} s={[0.07, 0.5, 0.07]} r={[0, 0, Math.PI / 2 - 0.15]} />
-  {Array.from({length: 5}, (_, i) => { const u = ((f * 0.03 + i / 5) % 1);
-    return <Glow key={i} c="#e8ecef" p={[-0.95 - u * 0.55, 0.32 + u * 0.22, 0.14]} s={0.05 + u * 0.09} />; })}
+  {Array.from({length: 5}, (_, i) => { const u = ((f * 0.055 + i / 5) % 1);
+    return <Glow key={i} c="#e8ecef" p={[-0.95 - u * 0.85, 0.32 + u * 0.3, 0.14]} s={0.055 + u * 0.12} />; })}
 </group>);
 /** green helmet on driver's head (head centre approx seat p + 1.32) */
 const Helmet: React.FC<{p: V; tilt?: number}> = ({p, tilt = 0}) => (<group position={p} rotation={[0, 0, tilt]}>
@@ -276,9 +276,9 @@ const Road: React.FC<{sign: string; f: number; dusk?: boolean; signBg?: string}>
   <Sky kind={dusk ? 'dusk' : 'golden'} /><Birds f={f} /><Buildings />
   <Floor id="floor-road" draw={roadPaint} />
   <B c="#c8ccd4" p={[0, 0.05, -1.62]} s={[7.2, 0.1, 0.55]} />
-  <group position={[0.1, 0, -1.78]}>
-    <C c="#2e3138" p={[-0.62, 1.2, 0]} s={[0.04, 2.4, 0.04]} /><C c="#2e3138" p={[0.62, 1.2, 0]} s={[0.04, 2.4, 0.04]} />
-    <Sign text={sign} p={[0, 2.2, 0.03]} w={1.35} h={0.44} bg={signBg} />
+  <group position={[0.32, 0, -1.78]}>
+    <C c="#2e3138" p={[-0.5, 1.05, 0]} s={[0.04, 2.1, 0.04]} /><C c="#2e3138" p={[0.5, 1.05, 0]} s={[0.04, 2.1, 0.04]} />
+    <Sign text={sign} p={[0, 2.18, 0.03]} w={0.95} h={0.38} bg={signBg} />
   </group>
   <Tree p={[-2.65, 0, -1.15]} s={1.05} fruit={MAGENTA} /><Tree p={[2.8, 0, -1.1]} s={0.95} />
   <Flags f={f} y={3.15} />
@@ -302,7 +302,7 @@ const Market: React.FC<{sign: string; f: number}> = ({sign, f}) => (<group>
   <Sky kind="day" /><Birds f={f} />
   <Tex id="wall-pasar" p={[0, 1.6, -2.35]} s={[8.4, 3.2]} draw={wallPaint('#ffe9c8', MAGENTA, '#c98d54')} />
   <Floor id="floor-dirt" draw={dirtPaint('#c8a878', '#8a6a48')} />
-  <Sign text={sign} p={[0.1, 2.42, -2.0]} w={1.5} h={0.46} bg={MAGENTA} />
+  <Sign text={sign} p={[-0.1, 2.35, -2.0]} w={0.95} h={0.38} bg={MAGENTA} />
   {[-1.8, 0.05, 1.9].map((x, i) => <group key={i} position={[x, 0, -1.45]}>
     <B c={WOOD} p={[0, 0.52, 0]} s={[1.55, 0.1, 0.85]} />
     {[[-0.68, -0.32], [0.68, -0.32], [-0.68, 0.32], [0.68, 0.32]].map(([lx, lz], k) => <B key={k} c={WOOD_D} p={[lx, 0.26, lz]} s={[0.07, 0.52, 0.07]} />)}
@@ -319,7 +319,7 @@ const Stall: React.FC<{sign: string; f: number; bg?: string}> = ({sign, f, bg = 
   <group position={[0, 0, -1.7]}>
     <B c="#f7e2b8" p={[0, 1.05, 0]} s={[3.6, 2.1, 0.45]} />
     {Array.from({length: 8}, (_, i) => <B key={i} c={i % 2 ? KREM : MAGENTA} p={[-1.75 + i * 0.5, 2.32, 0.32]} s={[0.5, 0.06, 1.0]} r={[0.42, 0, 0]} />)}
-    <Sign text={sign} p={[-0.35, 1.78, 0.26]} w={1.6} h={0.48} bg={bg} />
+    <Sign text={sign} p={[0.15, 1.76, 0.26]} w={1.15} h={0.42} bg={bg} />
     <B c={WOOD} p={[0, 0.72, 0.45]} s={[3.2, 0.1, 0.7]} />
     {Array.from({length: 7}, (_, i) => <Bottle key={i} col={BOTTLE_COLS[i]} p={[-1.25 + i * 0.42, 0.98, 0.5]} s={0.8} />)}
     <B c="#bff0fa" p={[1.35, 1.35, 0.24]} s={[0.65, 0.7, 0.04]} />
@@ -331,9 +331,9 @@ const Park: React.FC<{sign: string; f: number; dusk?: boolean}> = ({sign, f, dus
   <Sky kind={dusk ? 'dusk' : 'day'} /><Birds f={f} /><Hills c1={dusk ? '#3a4a3a' : '#1e6a2e'} c2={dusk ? '#4a5a42' : '#2f9a3a'} />
   <Floor id={dusk ? 'floor-grass-dusk' : 'floor-grass'} draw={grassPaint(dusk ? '#3a6a34' : '#5aa83a', dusk ? '#2a4a26' : '#3a7a2a')} />
   <B c="#c8a878" p={[0, 0.04, -0.25]} s={[6.8, 0.08, 1.35]} />
-  <group position={[0.6, 0, -1.8]}>
-    <C c={WOOD_D} p={[-0.55, 0.9, 0]} s={[0.04, 1.8, 0.04]} /><C c={WOOD_D} p={[0.55, 0.9, 0]} s={[0.04, 1.8, 0.04]} />
-    <Sign text={sign} p={[0, 1.92, 0.03]} w={1.45} h={0.46} bg={HIJAU_D} />
+  <group position={[0.15, 0, -1.8]}>
+    <C c={WOOD_D} p={[-0.48, 0.9, 0]} s={[0.04, 1.8, 0.04]} /><C c={WOOD_D} p={[0.48, 0.9, 0]} s={[0.04, 1.8, 0.04]} />
+    <Sign text={sign} p={[0, 1.9, 0.03]} w={1.2} h={0.42} bg={HIJAU_D} />
   </group>
   <Tree p={[-2.6, 0, -1.1]} s={1.15} fruit={MAGENTA} /><Tree p={[2.75, 0, -1.05]} s={1.0} fruit={KUNYIT} />
   {Array.from({length: 14}, (_, i) => <Flower key={i} p={[-2.4 + i * 0.37, 0, -1.25 + (i % 2) * 0.35]} c={[MAGENTA, KUNYIT, '#ffffff'][i % 3]} s={0.9} />)}
@@ -342,26 +342,95 @@ const Park: React.FC<{sign: string; f: number; dusk?: boolean}> = ({sign, f, dus
 const Interior: React.FC<{sign: string; f: number; wall: string; stripe: string}> = ({sign, f, wall, stripe}) => (<group>
   <Tex id={'wall-' + sign} p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint(wall, stripe, '#a8703a')} />
   <Floor id="floor-tiles" draw={tilesPaint('#f2e2c8', '#d8b888')} />
-  <Sign text={sign} p={[-0.2, 2.55, -1.85]} w={1.6} h={0.48} bg={UNGU} />
-  <group position={[1.8, 1.7, -1.88]}>
+  <Sign text={sign} p={[0, 2.42, -1.85]} w={1.32} h={0.44} bg={UNGU} />
+  <group position={[1.62, 1.7, -1.88]}>
     <B c={WOOD_D} p={[0, 0, -0.02]} s={[1.15, 1.25, 0.07]} />
     <B c="#bff0fa" p={[0, 0, 0.02]} s={[1.0, 1.1, 0.03]} />
     <S c="#2f9a3a" p={[-0.25, -0.35, 0.05]} s={[0.4, 0.3, 0.05]} /><Glow c={KUNYIT} p={[0.28, 0.32, 0.06]} s={0.13} />
     <B c={WOOD_D} p={[0, 0, 0.06]} s={[0.06, 1.1, 0.03]} />
   </group>
-  <group position={[-2.0, 0, -1.5]}>
+  <group position={[-1.82, 0, -1.5]}>
     {[0.85, 1.5, 2.15].map((y, i) => <B key={i} c={WOOD} p={[0, y, 0]} s={[1.3, 0.07, 0.5]} />)}
     {Array.from({length: 9}, (_, i) => <Bottle key={i} col={BOTTLE_COLS[i % 8]} p={[-0.42 + (i % 3) * 0.42, 1.12 + Math.floor(i / 3) * 0.65, 0.05]} s={0.72} />)}
   </group>
   <LampHang p={[-0.9, 3.05, -0.7]} f={f} /><LampHang p={[1.1, 3.05, -0.7]} f={f + 9} c={MAGENTA} />
 </group>);
 
+/** scrolling trees/lamps behind the sign = travel parallax (restage v2) */
+const ScrollBg: React.FC<{f: number; speed?: number; z?: number}> = ({f, speed = 0.05, z = -1.95}) => {
+  const off = -((f * speed) % 1.05);
+  return <group>{Array.from({length: 7}, (_, i) => { const x = -3.1 + i * 1.05 + off;
+    return i % 2 ? <group key={i} position={[x, 0, z]}>
+      <C c="#2e3138" p={[0, 1.15, 0]} s={[0.035, 2.3, 0.035]} />
+      <Glow c="#ffd98a" p={[0.16, 2.32, 0.05]} s={0.1} />
+      <Cone c={[MAGENTA, KUNYIT, HIJAU][i % 3]} p={[0, 2.02, 0.04]} s={[0.15, 0.3, 0.03]} r={[Math.PI, 0, Math.sin(f * 0.18 + i) * 0.3]} />
+    </group> : <Tree key={i} p={[x, 0, z]} s={0.52} fruit={[MAGENTA, KUNYIT][i % 2]} />; })}
+  </group>;
+};
+/** thin foreground pole+flag sweeping past = speed parallax, brief occlusion */
+const PassPole: React.FC<{f: number; speed?: number}> = ({f, speed = 0.085}) => {
+  const x = 2.3 - ((f * speed) % 4.6);
+  return <group position={[x, 0, 0.95]}>
+    <C c="#5a3616" p={[0, 1.5, 0]} s={[0.045, 3.0, 0.045]} />
+    <Cone c={MAGENTA} p={[0.14, 2.72, 0]} s={[0.17, 0.34, 0.03]} r={[Math.PI, 0, Math.sin(f * 0.2) * 0.3]} />
+    <Cone c={KUNYIT} p={[-0.13, 2.38, 0]} s={[0.15, 0.3, 0.03]} r={[Math.PI, 0, Math.sin(f * 0.2 + 2) * 0.3]} />
+  </group>;
+};
+/** foreground crates scrolling along the bottom (market run) */
+const PassCrates: React.FC<{f: number}> = ({f}) => {
+  const off = -((f * 0.07) % 1.15);
+  return <group>{Array.from({length: 6}, (_, i) => <group key={i} position={[-2.9 + i * 1.15 + off, 0, 0.8]}>
+    <B c={i % 2 ? '#c98d54' : WOOD} p={[0, 0.17, 0]} s={[0.52, 0.34, 0.45]} />
+    <S c={['#f2761b', '#7ec83a', '#c22a2a'][i % 3]} p={[-0.12, 0.42, 0]} s={[0.13, 0.11, 0.13]} />
+    <S c={KUNYIT} p={[0.13, 0.42, 0.05]} s={[0.12, 0.1, 0.12]} />
+  </group>)}</group>;
+};
+/** river life for bridge shots: boat crossing, ducks, jumping fish, drifting clouds,
+    trees+houses+flag line on the hills so the green band is never empty */
+const RiverLife: React.FC<{f: number}> = ({f}) => {
+  const bx = -2.9 + ((f * 0.032) % 5.8);
+  return <group>
+    {[-2.3, -1.15, 0.1, 1.3, 2.4].map((x, i) => <Tree key={i} p={[x, 0.55, -2.55]} s={0.72} fruit={i % 2 ? KUNYIT : MAGENTA} />)}
+    {[[-1.75, MAGENTA], [0.72, HIJAU_D], [1.95, UNGU]].map(([x, c], i) => <group key={i} position={[x as number, 0.62, -2.7]}>
+      <B c="#fdeec8" p={[0, 0.32, 0]} s={[0.62, 0.64, 0.4]} />
+      <B c={c as string} p={[0, 0.72, 0]} s={[0.78, 0.14, 0.55]} r={[0, 0, i % 2 ? 0.08 : -0.08]} />
+      <B c="#bff0fa" p={[0.12, 0.4, 0.22]} s={[0.22, 0.26, 0.04]} />
+    </group>)}
+    <Flags f={f} y={2.38} />
+    {[0, 1, 2].map((i) => { const cx = -3 + ((f * 0.014 + i * 2.3) % 6);
+      return <group key={i} position={[cx, 3.15 - i * 0.32, -3.1]}>
+        <S c="#ffffff" p={[0, 0, 0]} s={[0.55, 0.2, 0.15]} /><S c="#ffffff" p={[0.42, 0.08, 0]} s={[0.4, 0.17, 0.14]} />
+        <S c="#ffffff" p={[-0.42, 0.05, 0]} s={[0.38, 0.15, 0.13]} />
+      </group>; })}
+    <group position={[bx, 0.3 + Math.sin(f * 0.14) * 0.045, -1.52]} rotation={[0, 0, Math.sin(f * 0.14) * 0.05]}>
+      <B c="#8a4a1c" p={[0, 0, 0]} s={[0.95, 0.22, 0.34]} />
+      <B c={MAGENTA} p={[0, 0.13, 0]} s={[1.0, 0.07, 0.38]} />
+      <C c={WOOD_D} p={[0, 0.55, 0]} s={[0.03, 0.85, 0.03]} />
+      <Cone c="#ffffff" p={[0.2, 0.58, 0]} s={[0.34, 0.72, 0.03]} r={[0, 0, -0.25]} />
+      <S c="#fdf3d8" p={[-0.3, 0.34, 0.05]} s={[0.11, 0.11, 0.11]} />
+      <B c={HIJAU} p={[-0.3, 0.14, 0]} s={[0.2, 0.24, 0.2]} />
+    </group>
+    {[0, 1, 2].map((i) => { const dx = 2.7 - ((f * 0.045 + i * 1.9) % 5.4);
+      return <group key={i} position={[dx, 0.1 + Math.abs(Math.sin(f * 0.22 + i * 2)) * 0.05, 0.72 + (i % 2) * 0.35]}>
+        <S c="#ffffff" p={[0, 0.09, 0]} s={[0.17, 0.12, 0.12]} />
+        <S c="#ffffff" p={[-0.16, 0.2, 0]} s={[0.085, 0.085, 0.085]} />
+        <Cone c="#f2761b" p={[-0.27, 0.19, 0]} s={[0.045, 0.11, 0.045]} r={[0, 0, Math.PI / 2]} />
+      </group>; })}
+    {[0, 1].map((i) => { const u = ((f * 0.02 + i * 0.5) % 1);
+      return <group key={i} position={[-1.6 + i * 2.9 + u * 0.7, 0.12 + Math.sin(u * Math.PI) * 0.42, 0.55]} rotation={[0, 0, (u - 0.5) * 1.6]}>
+        <S c="#2a9ad8" p={[0, 0, 0]} s={[0.2, 0.09, 0.07]} />
+        <Cone c="#1a6a9a" p={[-0.22, 0, 0]} s={[0.09, 0.18, 0.04]} r={[0, 0, Math.PI / 2]} />
+        <Glow c="#ffffff" p={[0.1, 0.03, 0.06]} s={0.028} />
+      </group>; })}
+  </group>;
+};
+
 export const SetBefore: React.FC<P> = ({f}) => {
   const {name, t, lf} = shotAt(f);
   const bob = Math.abs(Math.sin(lf * 0.34)) * 0.06;
   const ease = 1 - (1 - t) * (1 - t);
   const runX = (x0: number, x1: number) => x0 + (x1 - x0) * ease;
-  const glass = (x: number, y: number, z: number) => (<group position={[x, y + Math.sin(f * 0.12) * 0.04, z]} scale={[0.58, 0.58, 0.58]}>
+  const glass = (x: number, y: number, z: number) => (<group position={[x, y + Math.sin(f * 0.2) * 0.07, z]} scale={[0.58, 0.58, 0.58]}>
     <C c={KUNYIT} p={[0, 0, 0]} s={[0.14, 0.3, 0.14]} />
     <C c="#fff3c8" p={[0, 0.16, 0]} s={[0.15, 0.04, 0.15]} />
     <C c={MAGENTA} p={[0.08, 0.3, 0]} s={[0.025, 0.34, 0.025]} r={[0, 0, -0.3]} />
@@ -369,26 +438,26 @@ export const SetBefore: React.FC<P> = ({f}) => {
   </group>);
   switch (name) {
     case 'balapjalan': {
-      const cx = runX(-1.35, 0.3), dx = runX(-1.05, 0.42);
+      const cx = runX(-1.6, 0.45), dx = runX(-1.3, 0.58);
       return <group>
-        <Road sign="JAMU NENEK" f={f} />
+        <Road sign="JAMU NENEK" f={f} /><ScrollBg f={f} speed={0.055} />
         <Motor p={[dx, 0, -0.9]} f={f} /><Helmet p={[dx + 0.02, 1.74, -0.9]} />
         <Bakul p={[cx - 0.34, 0.98 + bob, 0.05]} f={f} tilt={-0.18} /><Sash p={[cx + 0.02, 0.74 + bob, 0.23]} />
-        <FgBush />
+        <PassPole f={f} /><FgBush />
       </group>; }
     case 'balapmuka': {
-      const cx = runX(-1.1, 0.35), dx = runX(-1.75, -0.35);
+      const cx = runX(-1.35, 0.5), dx = runX(-1.95, -0.2);
       return <group>
-        <Road sign="BALAPAN PAGI" f={f} signBg={MAGENTA} />
+        <Road sign="BALAPAN PAGI" f={f} signBg={MAGENTA} /><ScrollBg f={f} speed={0.06} />
         <Motor p={[dx, 0, -1.0]} f={f} /><Helmet p={[dx + 0.02, 1.74, -1.0]} tilt={0.15} />
         <Bakul p={[cx - 0.34, 0.98 + bob, -0.1]} f={f} tilt={-0.18} /><Sash p={[cx + 0.02, 0.74 + bob, 0.08]} />
         <FgBush cols={[KUNYIT, MAGENTA, HIJAU]} />
       </group>; }
     case 'aplikasi': {
-      const cx = runX(-1.6, 0.95);
-      const bgx = -2.6 + ((f * 0.045) % 5.6);
+      const cx = runX(-1.85, 1.05);
+      const bgx = -2.6 + ((f * 0.075) % 5.6);
       return <group>
-        <Road sign="HALTE OJOL" f={f} signBg={HIJAU_D} />
+        <Road sign="HALTE OJOL" f={f} signBg={HIJAU_D} /><ScrollBg f={f} speed={0.04} />
         <Motor p={[-0.62, 0, -0.85]} f={f} /><Helmet p={[-0.52, 1.74, -0.85]} />
         <Phone p={[-0.05, 1.25, -0.55]} screen={screenOrder} id="scr-order-sm" r={[0, -0.2, 0.08]} s={0.52} />
         <group position={[bgx, 0, -1.55]} scale={[0.8, 0.8, 0.8]}><Motor p={[0, 0, 0]} f={f + 7} /></group>
@@ -398,41 +467,42 @@ export const SetBefore: React.FC<P> = ({f}) => {
     case 'antre':
       return <group>
         <Houses f={f} />
-        <group position={[0.15, 0, -1.7]}>
-          <C c={WOOD_D} p={[0, 1.05, 0]} s={[0.04, 2.1, 0.04]} />
-          <Sign text="JAMU NENEK" p={[0, 2.2, 0.03]} w={1.35} h={0.42} bg={UNGU} />
+        <group position={[0.05, 0, -1.7]}>
+          <C c={WOOD_D} p={[0, 1.0, 0]} s={[0.04, 2.0, 0.04]} />
+          <Sign text="JAMU NENEK" p={[0, 2.12, 0.03]} w={1.15} h={0.4} bg={UNGU} />
         </group>
+        <Petals f={f + 40} n={10} />
         <Bakul p={[-0.98, 1.0, -0.25]} f={f} /><Sash p={[-0.62, 0.74, 0.0]} />
         {glass(-0.18, 1.18, 0.05)}
         <FgBush />
       </group>;
     case 'hpmasuk': {
-      const vib = Math.sin(f * 0.9) * 0.02;
+      const vib = Math.sin(f * 1.1) * 0.035;
       return <group>
         <Interior sign="TERAS NENEK" f={f} wall="#f3e2f4" stripe={MAGENTA} />
         <B c={WOOD} p={[0, 0.42, -0.7]} s={[2.4, 0.13, 0.95]} />
         <Phone p={[vib, 1.12, -0.55]} screen={screenOrder} id="scr-order" r={[0, 0, vib * 2]} />
-        {Array.from({length: 6}, (_, i) => { const u = ((f * 0.02 + i / 6) % 1); return <Glow key={i} c={MAGENTA} p={[Math.sin(i * 2.4) * (0.55 + u * 0.25), 1.15 + Math.cos(i * 2.4) * (0.75 + u * 0.2), -0.25]} s={0.045} />; })}
+        {Array.from({length: 6}, (_, i) => { const u = ((f * 0.038 + i / 6) % 1); return <Glow key={i} c={MAGENTA} p={[Math.sin(i * 2.4) * (0.55 + u * 0.4), 1.15 + Math.cos(i * 2.4) * (0.75 + u * 0.32), -0.25]} s={0.06} />; })}
         <Bakul p={[-1.11, 0.85, -0.6]} f={f} s={1.1} />
         <FgBush />
       </group>; }
     case 'angkatbakul': {
       const u = Math.max(0, Math.min(1, (t - 0.08) / 0.34));
-      const cx = t < 0.45 ? -0.55 : -0.55 + 1.3 * ((t - 0.45) / 0.55);
-      const bx = t < 0.45 ? 0.25 - u * 1.2 : cx - 0.4;
-      const by = t < 0.45 ? 0.45 + Math.sin(u * Math.PI) * 0.85 + u * 0.55 : 1.02 + bob;
+      const cx = t < 0.42 ? -0.55 : -0.55 + 1.65 * ((t - 0.42) / 0.58);
+      const bx = t < 0.42 ? 0.25 - u * 1.2 : cx - 0.4;
+      const by = t < 0.42 ? 0.45 + Math.sin(u * Math.PI) * 0.85 + u * 0.55 : 1.02 + bob;
       return <group>
-        <Houses f={f} />
-        <group position={[-0.9, 0, -1.7]}>
+        <Houses f={f} /><ScrollBg f={f} speed={0.035} z={-1.62} />
+        <group position={[-0.55, 0, -1.7]}>
           <C c={WOOD_D} p={[0, 0.85, 0]} s={[0.04, 1.7, 0.04]} />
-          <Sign text="RUMAH NENEK" p={[0, 1.78, 0.03]} w={1.45} h={0.44} bg={UNGU} />
+          <Sign text="RUMAH NENEK" p={[0, 1.78, 0.03]} w={1.2} h={0.42} bg={UNGU} />
         </group>
-        <Bakul p={[bx, by, -0.2]} f={f} tilt={t < 0.45 ? -0.1 : -0.18} />
-        <Sash p={[cx + 0.02, 0.74 + (t < 0.45 ? 0 : bob), -0.02]} />
+        <Bakul p={[bx, by, -0.2]} f={f} tilt={t < 0.42 ? -0.1 : -0.18} />
+        <Sash p={[cx + 0.02, 0.74 + (t < 0.42 ? 0 : bob), -0.02]} />
         <FgBush cols={[KUNYIT, MAGENTA, '#f2761b']} />
       </group>; }
     case 'drivergang': {
-      const dx = runX(-1.45, 0.45);
+      const dx = runX(-1.7, 0.6);
       return <group>
         <Sky kind="day" /><Birds f={f} />
         <Floor id="floor-dirt" draw={dirtPaint('#b89868', '#7a5c38')} />
@@ -444,22 +514,23 @@ export const SetBefore: React.FC<P> = ({f}) => {
             <B c="#bff0fa" p={[0.3, 1.35, 0.28]} s={[0.45, 0.55, 0.05]} />
             <B c={WOOD_D} p={[-0.32, 0.65, 0.28]} s={[0.45, 1.3, 0.05]} />
           </group>)}
-        <group position={[0.4, 0, -1.55]}>
+        <ScrollBg f={f} speed={0.05} z={-1.68} />
+        <group position={[0.1, 0, -1.55]}>
           <C c={WOOD_D} p={[0, 0.9, 0]} s={[0.04, 1.8, 0.04]} />
-          <Sign text="GANG SEMPIT" p={[0, 1.92, 0.03]} w={1.4} h={0.44} bg={HIJAU_D} />
+          <Sign text="GANG SEMPIT" p={[0, 1.92, 0.03]} w={1.18} h={0.42} bg={HIJAU_D} />
         </group>
         {/* laundry lines swaying over the alley */}
         {[-1.5, 0.2, 1.7].map((x, i) => <group key={i} position={[x, 2.75 - i * 0.18, -1.1]}>
           <B c="#5a4a3a" p={[0, 0.22, 0]} s={[1.5, 0.025, 0.025]} />
           {[-0.5, 0, 0.5].map((lx, k) => <B key={k} c={[MAGENTA, KUNYIT, '#2a9ad8'][(i + k) % 3]}
-            p={[lx, -0.05, 0]} s={[0.36, 0.52, 0.03]} r={[0, 0, Math.sin(f * 0.09 + i + k) * 0.14]} />)}
+            p={[lx, -0.05, 0]} s={[0.36, 0.52, 0.03]} r={[0, 0, Math.sin(f * 0.17 + i + k) * 0.24]} />)}
         </group>)}
-        <Motor p={[dx, 0, -0.45]} f={f} lean={Math.sin(f * 0.07) * 0.06} /><Helmet p={[dx + 0.02, 1.74, -0.45]} />
+        <Motor p={[dx, 0, -0.45]} f={f} lean={Math.sin(f * 0.11) * 0.1} /><Helmet p={[dx + 0.02, 1.74, -0.45]} />
         <FgBush />
       </group>; }
     case 'lompatpasar': {
-      const cx = runX(-1.4, 0.45);
-      const jump = t > 0.38 && t < 0.68 ? Math.sin((t - 0.38) / 0.3 * Math.PI) * 0.42 : 0;
+      const cx = runX(-1.65, 0.6);
+      const jump = t > 0.38 && t < 0.68 ? Math.sin((t - 0.38) / 0.3 * Math.PI) * 0.58 : 0;
       return <group>
         <Market sign="PASAR PAGI" f={f} />
         {[[-0.15, '#c98d54'], [0.25, WOOD]].map(([x, c], i) => <group key={i} position={[x as number, 0, -0.35]}>
@@ -467,12 +538,13 @@ export const SetBefore: React.FC<P> = ({f}) => {
           {Array.from({length: 4}, (_, k) => <S key={k} c={['#f2761b', '#7ec83a', '#c22a2a', KUNYIT][k]} p={[-0.14 + (k % 2) * 0.28, 0.55, -0.1 + Math.floor(k / 2) * 0.2]} s={[0.13, 0.11, 0.13]} />)}
         </group>)}
         {/* chickens scattering */}
-        {[0.75, 1.15].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.16 + i * 2) * 0.16, Math.abs(Math.sin(f * 0.3 + i)) * 0.09, 0.25]}>
+        {[0.55, 0.95, 1.3, -1.15].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.24 + i * 2) * 0.24, Math.abs(Math.sin(f * 0.45 + i)) * 0.14, 0.25 - (i % 2) * 0.3]}>
           <S c="#ffffff" p={[0, 0.2, 0]} s={[0.17, 0.15, 0.14]} />
           <S c="#ffffff" p={[0.16, 0.34, 0]} s={[0.09, 0.09, 0.09]} />
           <Cone c="#f2761b" p={[0.27, 0.33, 0]} s={[0.05, 0.12, 0.05]} r={[0, 0, -Math.PI / 2]} />
           <Cone c="#c22a2a" p={[0.14, 0.45, 0]} s={[0.05, 0.1, 0.05]} />
         </group>)}
+        <PassCrates f={f} /><Petals f={f + 17} n={9} />
         <Bakul p={[cx - 0.4, 1.02 + bob + jump, -0.05]} f={f} tilt={-0.2} />
         <Sash p={[cx + 0.02, 0.74 + bob + jump, 0.13]} />
         <FgBush cols={[KUNYIT, '#f2761b', MAGENTA]} />
@@ -485,19 +557,20 @@ export const SetBefore: React.FC<P> = ({f}) => {
         {Array.from({length: 9}, (_, i) => <B key={i} c="#ffd94a" p={[-2.6 + i * 0.65, 0.21, -0.55]} s={[0.36, 0.02, 0.09]} />)}
         {[-1.9, -0.95, 0, 0.95, 1.9].map((x, i) => <C key={i} c={MAGENTA} p={[x, 0.75, -1.42]} s={[0.045, 1.1, 0.045]} />)}
         <B c={MAGENTA} p={[0, 1.28, -1.42]} s={[4.4, 0.09, 0.09]} />
-        <group position={[0.75, 0, -1.72]}>
-          <C c={WOOD_D} p={[-0.5, 0.95, 0]} s={[0.04, 1.9, 0.04]} /><C c={WOOD_D} p={[0.5, 0.95, 0]} s={[0.04, 1.9, 0.04]} />
-          <Sign text="JEMBATAN" p={[0, 2.0, 0.03]} w={1.35} h={0.44} bg="#1a6a9a" />
+        <RiverLife f={f} />
+        <group position={[0.45, 0, -1.72]}>
+          <C c={WOOD_D} p={[-0.45, 0.95, 0]} s={[0.04, 1.9, 0.04]} /><C c={WOOD_D} p={[0.45, 0.95, 0]} s={[0.04, 1.9, 0.04]} />
+          <Sign text="JEMBATAN" p={[0, 2.0, 0.03]} w={1.15} h={0.42} bg="#1a6a9a" />
         </group>
         <Motor p={[-0.35, 0.2, -0.55]} f={f} /><Helmet p={[-0.25, 1.94, -0.55]} tilt={0.12} />
-        <group position={[0.75, 0.2, -1.05]} scale={[0.92, 0.92, 0.92]}><Motor p={[0, 0, 0]} f={f + 11} /></group>
-        <group position={[-1.35, 0.2, -1.1]} scale={[0.92, 0.92, 0.92]}><Motor p={[0, 0, 0]} f={f + 23} /></group>
+        <group position={[0.53 + Math.sin(f * 0.07) * 0.08, 0.2, -1.05]} scale={[0.92, 0.92, 0.92]}><Motor p={[0, 0, 0]} f={f + 11} /></group>
+        <group position={[-1.35 + Math.cos(f * 0.06) * 0.1, 0.2, -1.1]} scale={[0.92, 0.92, 0.92]}><Motor p={[0, 0, 0]} f={f + 23} /></group>
         {/* honk waves */}
-        {Array.from({length: 5}, (_, i) => { const u = ((f * 0.025 + i / 5) % 1); return <Glow key={i} c={KUNYIT} p={[-0.35 + Math.sin(i * 2.1) * (0.4 + u * 0.2), 1.8 + Math.cos(i * 2.1) * 0.35, -0.2]} s={0.04} />; })}
+        {Array.from({length: 5}, (_, i) => { const u = ((f * 0.045 + i / 5) % 1); return <Glow key={i} c={KUNYIT} p={[-0.35 + Math.sin(i * 2.1) * (0.4 + u * 0.35), 1.8 + Math.cos(i * 2.1) * (0.35 + u * 0.2), -0.2]} s={0.055} />; })}
         <FgBush cols={['#ffffff', KUNYIT, MAGENTA]} />
       </group>;
     case 'seberang': {
-      const cx = runX(-1.4, 0.4);
+      const cx = runX(-1.65, 0.55);
       return <group>
         <Sky kind="day" /><Birds f={f} /><Hills />
         <Floor id="floor-river" draw={riverPaint} />
@@ -505,12 +578,14 @@ export const SetBefore: React.FC<P> = ({f}) => {
         {Array.from({length: 9}, (_, i) => <B key={i} c="#ffffff" p={[-2.6 + i * 0.65, 0.21, -0.3]} s={[0.36, 0.02, 0.09]} />)}
         {[-1.9, -0.95, 0, 0.95, 1.9].map((x, i) => <C key={i} c={HIJAU_D} p={[x, 0.75, -1.12]} s={[0.045, 1.1, 0.045]} />)}
         <B c={HIJAU_D} p={[0, 1.28, -1.12]} s={[4.4, 0.09, 0.09]} />
-        <group position={[-0.85, 0, -1.55]}>
-          <C c={WOOD_D} p={[0, 0.9, 0]} s={[0.04, 1.8, 0.04]} />
-          <Sign text="SUNGAI" p={[0, 1.92, 0.03]} w={1.05} h={0.42} bg="#1a6a9a" />
+        <RiverLife f={f + 60} />
+        <group position={[-0.28, 0, -1.55]}>
+          <C c={WOOD_D} p={[0, 0.85, 0]} s={[0.04, 1.7, 0.04]} />
+          <Sign text="SUNGAI" p={[0, 1.82, 0.03]} w={0.82} h={0.38} bg="#1a6a9a" />
         </group>
-        {Array.from({length: 10}, (_, i) => { const u = ((f * 0.02 + i / 10) % 1);
-          return <Glow key={i} c="#ffffff" p={[-2.4 + u * 4.8, 0.12, 0.55 + (i % 3) * 0.3]} s={0.05} />; })}
+        <PassPole f={f} speed={0.07} />
+        {Array.from({length: 10}, (_, i) => { const u = ((f * 0.04 + i / 10) % 1);
+          return <Glow key={i} c="#ffffff" p={[-2.4 + u * 4.8, 0.12, 0.55 + (i % 3) * 0.3]} s={0.065} />; })}
         <Bakul p={[cx - 0.4, 1.22 + bob, -0.15]} f={f} tilt={-0.18} />
         <Sash p={[cx + 0.02, 1.15 + bob, 0.03]} />
         <FgBush />
@@ -522,11 +597,11 @@ export const SetBefore: React.FC<P> = ({f}) => {
         {[[-0.9, -1.15], [1.1, -1.15]].map(([x, z], i) => <B key={i} c={WOOD_D} p={[x, 0.27, z]} s={[0.08, 0.55, 0.08]} />)}
         {BOTTLE_COLS.slice(0, 5).map((c, i) => <Bottle key={i} col={c} p={[-0.55 + i * 0.34, 0.82, -0.8]} s={0.85} />)}
         <Bakul p={[-0.99, 1.0, -0.3]} f={f} /><Sash p={[-0.65, 0.74, -0.05]} />
-        {glass(-0.22, 1.18, 0.0)}
+        {glass(-0.22, 1.18, 0.0)}<Petals f={f + 23} n={9} />
         <FgBush cols={[MAGENTA, '#ffffff', KUNYIT]} />
       </group>;
     case 'teguk': {
-      const tilt = -0.12 - t * 0.3;
+      const tilt = -0.1 - t * 0.48;
       return <group>
         <Interior sign="JAMU KUNYIT" f={f} wall="#fdf3d8" stripe={KUNYIT} />
         <B c={WOOD} p={[0, 0.42, -0.7]} s={[2.6, 0.13, 0.95]} />
@@ -537,19 +612,20 @@ export const SetBefore: React.FC<P> = ({f}) => {
           <Sign text="KUNYIT|ASAM" p={[0, -0.05, 0.35]} w={0.52} h={0.4} bg={KREM} fg="#5a1a6a" />
           <Glow c="#ffffff" p={[-0.2, 0.15, 0.27]} s={0.06} />
         </group>
-        <Steam p={[0.1, 1.55, -0.4]} f={f} big={1.5} />
+        <Steam p={[0.1, 1.55, -0.4]} f={f} big={1.9} />
+        {Array.from({length: 8}, (_, i) => { const u = ((f * 0.03 + i / 8) % 1); return <Glow key={i} c={KUNYIT} p={[-0.7 + i * 0.2, 2.15 - u * 0.9, -0.3]} s={0.04} />; })}
         {BOTTLE_COLS.map((c, i) => <Bottle key={i} col={c} p={[-1.05 + (i % 4) * 0.7, 0.72, -0.95 + Math.floor(i / 4) * 0.35]} s={0.95} />)}
         <FgBush />
       </group>; }
     case 'putarpeta': {
-      const a = lf * 0.105, dx = Math.sin(a) * 0.62, dz = -0.55 + Math.cos(a) * 0.28;
+      const a = lf * 0.13, dx = Math.sin(a) * 0.78, dz = -0.55 + Math.cos(a) * 0.34;
       return <group>
-        <Road sign="PEREMPATAN" f={f} signBg={HIJAU_D} />
+        <Road sign="PEREMPATAN" f={f} signBg={HIJAU_D} /><ScrollBg f={f} speed={0.03} />
         <Cone c="#f2761b" p={[1.25, 0.3, -0.6]} s={[0.28, 0.6, 0.28]} />
         <Cone c="#f2761b" p={[-1.35, 0.3, -0.9]} s={[0.28, 0.6, 0.28]} />
         <Motor p={[dx, 0, dz]} f={f} dir={Math.cos(a) >= 0 ? 1 : -1} lean={Math.sin(a) * 0.14} />
         <Helmet p={[dx - 0.05, 1.94, dz]} tilt={Math.sin(f * 0.14) * 0.18} />
-        <Phone p={[dx + 0.55, 1.5, dz + 0.35]} screen={screenMap} id="scr-map-sm" r={[0, -0.25, Math.sin(f * 0.12) * 0.12]} s={0.52} />
+        <Phone p={[dx + 0.55, 1.5, dz + 0.35]} screen={screenMap} id="scr-map-sm" r={[0, -0.25, Math.sin(f * 0.19) * 0.22]} s={0.52} />
         <FgBush />
       </group>; }
     case 'tuangkedua':
@@ -557,11 +633,11 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Stall sign="WARUNG KOPI" f={f} />
         <Bakul p={[-0.94, 1.0, -0.25]} f={f} /><Sash p={[-0.6, 0.74, 0.0]} />
         {glass(-0.16, 1.2, 0.05)}
-        <group position={[0.45, 0, -0.1]}>{glass(0.35, 1.32, 0.15)}</group>
+        <group position={[0.45, 0, -0.1]}>{glass(0.35, 1.32, 0.15)}</group><Steam p={[0.05, 1.05, -0.65]} f={f} big={1.3} /><Petals f={f + 31} n={9} />
         <FgBush cols={[KUNYIT, MAGENTA, HIJAU]} />
       </group>;
     case 'nahpintas': {
-      const cx = runX(-1.45, 0.35);
+      const cx = runX(-1.7, 0.5);
       return <group>
         <Sky kind="day" /><Birds f={f} /><Hills />
         <Floor id="floor-dirt" draw={dirtPaint('#b89868', '#7a5c38')} />
@@ -571,27 +647,27 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <B c={MAGENTA} p={[-1.95, 3.1, -1.3]} s={[1.9, 0.2, 1.8]} r={[0, 0, 0.07]} />
         <B c={HIJAU_D} p={[2.05, 3.1, -1.3]} s={[1.9, 0.2, 1.8]} r={[0, 0, -0.07]} />
         {[-2.35, -1.6, 1.65, 2.4].map((x, i) => <B key={i} c="#bff0fa" p={[x, 1.9, -0.48]} s={[0.42, 0.55, 0.04]} />)}
-        <group position={[0.05, 0, -1.75]}>
+        <group position={[-0.55, 0, -1.75]}>
           <C c={WOOD_D} p={[-0.55, 1.1, 0]} s={[0.04, 2.2, 0.04]} /><C c={WOOD_D} p={[0.55, 1.1, 0]} s={[0.04, 2.2, 0.04]} />
-          <Sign text="GANG PINTAS" p={[0, 1.98, 0.03]} w={1.5} h={0.48} bg={MAGENTA} />
+          <Sign text="GANG PINTAS" p={[0, 2.05, 0.03]} w={0.95} h={0.38} bg={MAGENTA} />
         </group>
-        <Flags f={f} y={2.95} />
+        <Flags f={f} y={2.95} /><PassPole f={f} speed={0.09} /><Petals f={f + 9} n={8} />
         <Bakul p={[cx - 0.34, 0.98 + bob, -0.1]} f={f} tilt={-0.18} />
         <Sash p={[cx + 0.02, 0.74 + bob, 0.08]} />
         <FgBush />
       </group>; }
     case 'petabingung': {
-      const pinY = 1.55 + Math.abs(Math.sin(f * 0.18)) * 0.3;
+      const pinY = 1.5 + Math.abs(Math.sin(f * 0.27)) * 0.45;
       return <group>
         <Interior sign="PETA BINGUNG" f={f} wall="#e0f4e8" stripe={HIJAU} />
         <B c={WOOD} p={[0, 0.42, -0.7]} s={[2.4, 0.13, 0.95]} />
-        <Phone p={[0, 1.12, -0.55]} screen={screenMap} id="scr-map" r={[0, 0, Math.sin(f * 0.1) * 0.07]} />
+        <Phone p={[0, 1.12, -0.55]} screen={screenMap} id="scr-map" r={[0, 0, Math.sin(f * 0.17) * 0.14]} />
         <group position={[0.18, pinY, -0.25]}>
           <S c="#c22a2a" p={[0, 0.1, 0]} s={[0.13, 0.13, 0.13]} />
           <Cone c="#c22a2a" p={[0, -0.08, 0]} s={[0.1, 0.24, 0.1]} r={[Math.PI, 0, 0]} />
           <Glow c="#ffffff" p={[0, 0.1, 0.1]} s={0.05} />
         </group>
-        <Bakul p={[1.3, 0.85, -0.6]} f={f} s={1.05} />
+        <Bakul p={[1.3, 0.85, -0.6]} f={f} s={1.05} /><Petals f={f + 51} n={10} cols={[HIJAU, KUNYIT, '#2a9ad8']} />
         <FgBush cols={[HIJAU, KUNYIT, MAGENTA]} />
       </group>; }
     case 'pegal':
@@ -599,20 +675,53 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Stall sign="WARUNG KOPI" f={f} bg={MAGENTA} />
         <Bakul p={[-1.11, 0.95, -0.45]} f={f} /><Sash p={[-0.72, 0.74, -0.15]} />
         {/* massage motion arcs over customer's shoulders */}
-        {[-0.18, 0.22].map((x, i) => <Glow key={i} c={KUNYIT} p={[x, 1.38 + Math.sin(f * 0.24 + i * 2) * 0.07, -0.05]} s={0.05} />)}
+        {[-0.24, -0.02, 0.22].map((x, i) => <Glow key={i} c={KUNYIT} p={[x, 1.4 + Math.sin(f * 0.38 + i * 2) * 0.11, -0.05]} s={0.065} />)}<Steam p={[-0.35, 1.15, -0.5]} f={f} big={1.1} /><Petals f={f + 13} n={8} />
         <FgBush cols={[MAGENTA, '#ffffff', KUNYIT]} />
       </group>;
+    case 'ngantuk': {
+      const swing = Math.sin(f * 0.13) * 0.16;
+      return <group>
+        <Sky kind="day" /><Birds f={f} /><Hills />
+        <Floor id="floor-dirt" draw={dirtPaint('#c8a878', '#8a6a48')} />
+        <B c="#a87f52" p={[0, 0.04, -0.3]} s={[6.8, 0.08, 1.6]} />
+        <group position={[0.05, 0, -1.72]}>
+          <B c="#f7e2b8" p={[0, 1.0, 0]} s={[3.3, 2.0, 0.45]} />
+          {Array.from({length: 7}, (_, i) => <B key={i} c={i % 2 ? KREM : HIJAU} p={[-1.6 + i * 0.53, 2.24, 0.3]} s={[0.53, 0.06, 1.0]} r={[0.42, 0, 0]} />)}
+          <Sign text="POS RONDA" p={[0.3, 1.72, 0.26]} w={1.0} h={0.4} bg={HIJAU_D} />
+          <B c={WOOD} p={[0.35, 0.52, 0.55]} s={[1.9, 0.09, 0.55]} />
+          {[[-0.45, 0.4], [1.15, 0.4]].map(([x, z], i) => <B key={i} c={WOOD_D} p={[x, 0.26, z]} s={[0.08, 0.52, 0.08]} />)}
+          <B c="#bff0fa" p={[-1.25, 1.25, 0.24]} s={[0.6, 0.65, 0.04]} />
+          {/* kentongan swinging */}
+          <group position={[1.35, 2.05, 0.35]} rotation={[0, 0, swing]}>
+            <C c="#5a4a3a" p={[0, -0.18, 0]} s={[0.02, 0.36, 0.02]} />
+            <C c="#a8703a" p={[0, -0.58, 0]} s={[0.11, 0.5, 0.11]} />
+            <Tor c={MAGENTA} p={[0, -0.42, 0]} s={0.115} r={[Math.PI / 2, 0, 0]} />
+          </group>
+        </group>
+        <LampHang p={[-0.85, 2.85, -0.7]} f={f} c={HIJAU_D} />
+        <Tree p={[-2.55, 0, -1.05]} s={1.05} fruit={KUNYIT} /><Tree p={[2.65, 0, -1.0]} s={0.95} />
+        <Flags f={f} y={3.05} /><Petals f={f} n={9} />
+        {[1.05, 1.4].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.22 + i * 2) * 0.2, Math.abs(Math.sin(f * 0.42 + i)) * 0.12, 0.3]}>
+          <S c="#ffffff" p={[0, 0.2, 0]} s={[0.17, 0.15, 0.14]} />
+          <S c="#ffffff" p={[0.16, 0.34, 0]} s={[0.09, 0.09, 0.09]} />
+          <Cone c="#f2761b" p={[0.27, 0.33, 0]} s={[0.05, 0.12, 0.05]} r={[0, 0, -Math.PI / 2]} />
+          <Cone c="#c22a2a" p={[0.14, 0.45, 0]} s={[0.05, 0.1, 0.05]} />
+        </group>)}
+        <Bakul p={[-1.02, 0.98, -0.28]} f={f} /><Sash p={[-0.65, 0.74, -0.02]} />
+        {glass(-0.18, 1.18, 0.08)}
+        <FgBush cols={[HIJAU, KUNYIT, MAGENTA]} />
+      </group>; }
     case 'botoldingin': {
-      const shake = Math.sin(f * 0.5) * 0.03;
+      const shake = Math.sin(f * 0.72) * 0.05;
       return <group>
         <Interior sign="BOTOL DINGIN" f={f} wall="#d8ecfa" stripe="#2a9ad8" />
         <B c={HIJAU} p={[0, 0.55, -0.85]} s={[1.7, 1.05, 1.1]} />
-        <Sign text="OJOL ANTAR" p={[0, 0.6, -0.28]} w={1.3} h={0.42} bg={HIJAU_D} />
+        <Sign text="OJOL ANTAR" p={[0, 0.6, -0.28]} w={1.15} h={0.4} bg={HIJAU_D} />
         <group position={[shake, 1.35, -0.55]} rotation={[0, 0, shake]}>
           <Bottle col="#7ab8d8" p={[0, 0, 0]} s={2.5} label="DINGIN" />
         </group>
-        {Array.from({length: 9}, (_, i) => { const u = ((f * 0.016 + i / 9) % 1);
-          return <B key={i} c="#dff4fc" p={[-0.65 + (i % 3) * 0.6 + Math.sin(f * 0.05 + i) * 0.08, 2.1 - u * 1.15, -0.3]} s={[0.13, 0.13, 0.13]} r={[f * 0.04 + i, i, 0]} />; })}
+        {Array.from({length: 9}, (_, i) => { const u = ((f * 0.028 + i / 9) % 1);
+          return <B key={i} c="#dff4fc" p={[-0.65 + (i % 3) * 0.6 + Math.sin(f * 0.09 + i) * 0.12, 2.2 - u * 1.3, -0.3]} s={[0.16, 0.16, 0.16]} r={[f * 0.08 + i, i, 0]} />; })}
         <FgBush cols={['#ffffff', '#2a9ad8', KUNYIT]} />
       </group>; }
     case 'jamuhangat':
@@ -620,7 +729,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Park sign="TAMAN KOTA" f={f} />
         <Bakul p={[-0.98, 1.0, -0.25]} f={f} /><Sash p={[-0.62, 0.74, 0.0]} />
         {glass(-0.18, 1.2, 0.05)}
-        <group position={[0.42, 0, -0.2]}>{glass(0.32, 1.25, 0.18)}</group>
+        <group position={[0.42, 0, -0.2]}>{glass(0.32, 1.25, 0.18)}</group><Petals f={f + 29} n={12} /><Steam p={[-0.05, 1.25, -0.45]} f={f} big={1.2} />
         <FgBush />
       </group>;
     case 'ratingecu': {
@@ -630,20 +739,21 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <B c={WOOD} p={[0, 0.42, -0.7]} s={[2.4, 0.13, 0.95]} />
         <Phone p={[0, 1.12, -0.55]} screen={screenRating} id="scr-rating" />
         {Array.from({length: 5}, (_, i) => {
-          const on = i < lit, sc = on ? 1 + Math.sin(f * 0.2 + i) * 0.12 : 0.8;
+          const on = i < lit, sc = on ? 1 + Math.sin(f * 0.32 + i) * 0.22 : 0.8;
           return <group key={i} position={[-0.52 + i * 0.26, 0.78, -0.28]} scale={[sc, sc, sc]}>
             <Sign text="★" p={[0, 0, 0]} w={0.26} h={0.26} bg={on ? KUNYIT : '#c8ccd4'} fg="#ffffff" />
           </group>; })}
-        {Array.from({length: 12}, (_, i) => { const u = ((f * 0.014 + i / 12) % 1);
+        {Array.from({length: 24}, (_, i) => { const u = ((f * 0.024 + i / 24) % 1);
           return <B key={i} c={[MAGENTA, KUNYIT, HIJAU, '#2a9ad8'][i % 4]}
-            p={[-1.1 + ((i * 0.53 + f * 0.006) % 2.2), 2.5 - u * 1.9, -0.25]} s={[0.09, 0.05, 0.02]} r={[0, 0, f * 0.09 + i]} />; })}
+            p={[-1.25 + ((i * 0.53 + f * 0.012) % 2.5), 2.6 - u * 2.1, -0.25]} s={[0.11, 0.06, 0.02]} r={[0, 0, f * 0.16 + i]} />; })}
         <Bakul p={[-1.16, 0.85, -0.6]} f={f} s={1.05} />
         <FgBush />
       </group>; }
     case 'melongo': {
-      const cx = runX(-1.55, 0.85);
+      const cx = runX(-1.8, 0.95);
       return <group>
-        <Road sign="HALTE OJOL" f={f} signBg={HIJAU_D} />
+        <Road sign="HALTE OJOL" f={f} signBg={HIJAU_D} /><ScrollBg f={f} speed={0.045} />
+        <group position={[2.7 - ((f * 0.08) % 5.6), 0, -1.55]} scale={[0.8, 0.8, 0.8]}><Motor p={[0, 0, 0]} f={f + 5} dir={-1} /></group>
         <Motor p={[-0.72, 0, -0.8]} f={f} /><Helmet p={[-0.62, 1.74, -0.8]} tilt={0.28} />
         <Phone p={[-0.1, 1.3, -0.5]} screen={screenRating} id="scr-rating-sm" r={[0, -0.2, -0.1]} s={0.52} />
         <Bakul p={[cx - 0.34, 0.98 + bob, 0.12]} f={f} tilt={-0.18} />
@@ -652,7 +762,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
       </group>; }
     case 'serahdriver':
       return <group>
-        <Road sign="JAMU NENEK" f={f} />
+        <Road sign="JAMU NENEK" f={f} /><ScrollBg f={f} speed={0.03} /><Petals f={f + 37} n={10} />
         <Motor p={[1.15, 0, -0.95]} f={f} />
         <Helmet p={[0.45, 1.38 + Math.abs(Math.sin(f * 0.16)) * 0.05, -0.45]} tilt={0.1} />
         <Bakul p={[-0.99, 1.0, -0.25]} f={f} /><Sash p={[-0.65, 0.74, 0.0]} />
@@ -660,7 +770,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <FgBush cols={[KUNYIT, HIJAU, MAGENTA]} />
       </group>;
     case 'bayarecu': {
-      const slide = Math.sin(Math.min(1, t * 1.6) * Math.PI * 0.5) * 0.35;
+      const slide = Math.sin(Math.min(1, t * 1.6) * Math.PI * 0.5) * 0.48;
       return <group>
         <Interior sign="BAYAR TUNAI" f={f} wall="#e0f4e8" stripe={HIJAU} />
         <B c={WOOD} p={[0, 0.42, -0.7]} s={[2.6, 0.13, 0.95]} />
@@ -670,18 +780,18 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <group position={[0.42 - slide * 0.5, 0.88, -0.42]} rotation={[0, 0, 0.1]}>
           <Tex id="note20" p={[0, 0, 0]} s={[1.05, 0.53]} draw={noteTex('#3a9a4a', '20.000')} basic />
         </group>
-        {Array.from({length: 8}, (_, i) => { const u = ((f * 0.02 + i / 8) % 1);
-          return <C key={i} c={KUNYIT} p={[-0.85 + i * 0.24, 1.75 + Math.sin(u * Math.PI) * 0.45, -0.3]} s={[0.09, 0.03, 0.09]} r={[Math.PI / 2 + f * 0.15 + i, 0, 0]} />; })}
+        {Array.from({length: 8}, (_, i) => { const u = ((f * 0.034 + i / 8) % 1);
+          return <C key={i} c={KUNYIT} p={[-0.85 + i * 0.24, 1.7 + Math.sin(u * Math.PI) * 0.65, -0.3]} s={[0.11, 0.035, 0.11]} r={[Math.PI / 2 + f * 0.25 + i, 0, 0]} />; })}
         <Bakul p={[1.3, 0.85, -0.65]} f={f} s={1.05} />
         <FgBush cols={[HIJAU, KUNYIT, '#ffffff']} />
       </group>; }
     case 'balaplagi': {
-      const cx = runX(-1.35, 0.3), dx = runX(-1.05, 0.42);
+      const cx = runX(-1.6, 0.45), dx = runX(-1.3, 0.58);
       return <group>
-        <Road sign="BALAP LAGI!" f={f} dusk signBg={MAGENTA} />
+        <Road sign="BALAP LAGI!" f={f} dusk signBg={MAGENTA} /><ScrollBg f={f} speed={0.055} /><PassPole f={f} speed={0.085} />
         <Motor p={[dx, 0, -0.9]} f={f} /><Helmet p={[dx + 0.02, 1.74, -0.9]} />
         <Bakul p={[cx - 0.34, 0.98 + bob, 0.05]} f={f} tilt={-0.18} /><Sash p={[cx + 0.02, 0.74 + bob, 0.23]} />
-        {Array.from({length: 8}, (_, i) => { const u = ((f * 0.01 + i / 8) % 1);
+        {Array.from({length: 8}, (_, i) => { const u = ((f * 0.02 + i / 8) % 1);
           return <Glow key={i} c="#ffe98a" p={[-2 + ((i * 0.47 + f * 0.005) % 4), 0.5 + u * 1.4, -0.4 + (i % 3) * 0.45]} s={0.035} />; })}
         <FgBush cols={[MAGENTA, KUNYIT, '#f2761b']} />
       </group>; }
@@ -691,8 +801,8 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Bakul p={[-1.02, 1.0, -0.3]} f={f} /><Sash p={[-0.68, 0.74, -0.05]} />
         {glass(-0.24, 1.22, 0.0)}
         <group position={[0.32, 0, -0.25]}>{glass(0.34, 1.38, 0.15)}</group>
-        <Helmet p={[0.32, 1.38, -0.5]} tilt={0.08} />
-        {Array.from({length: 10}, (_, i) => { const u = ((f * 0.012 + i / 10) % 1);
+        <Helmet p={[0.32, 1.38, -0.5]} tilt={0.08} /><Petals f={f + 43} n={12} />
+        {Array.from({length: 10}, (_, i) => { const u = ((f * 0.022 + i / 10) % 1);
           return <Glow key={i} c="#ffe98a" p={[-2 + ((i * 0.43 + f * 0.005) % 4), 0.5 + u * 1.5, -0.35 + (i % 3) * 0.45]} s={0.035} />; })}
         <FgBush cols={[MAGENTA, KUNYIT, '#ffffff']} />
       </group>;

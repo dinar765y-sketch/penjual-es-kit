@@ -6,6 +6,10 @@
 // signs/shot), secondary motion EVERY shot (candy rain, bunting/flags, fan, steam,
 // bicycle/angkot crossing, leaves, scale needle, drawer sliding, stamp pressing).
 // MOTION 25 design: no static insert — ECU props move inside the frame too.
+// v2 RESTAGE: secondary motion faster/denser everywhere (candy fall, bunting, flag,
+// leaves, steam, fg candy bobbing), ECU props swing/press/shake harder, weak shots
+// (makanbersama/hitungtimbang/papanecu/bukutabungan + bayarharga/topleskosong/lacipenuh)
+// get bigger moving evidence. Signs stay centre-zone whole at first appearance.
 // Kit primitives + canvas only.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
@@ -146,10 +150,10 @@ const Candy: React.FC<{p: V; s?: number; c?: string; r?: V}> = ({p, s = 1, c = P
   </group>);
 /** candies falling in a looping stream (pour / rain) */
 const CandyFall: React.FC<{f: number; x: number; y0: number; y1: number; z?: number; n?: number; spread?: number}> = ({f, x, y0, y1, z = 0.1, n = 14, spread = 0.3}) => (<group>
-  {Array.from({length: n}, (_, i) => { const u = (f * 0.022 + i / n) % 1;
-    return <Candy key={i} c={CANDY_COLS[i % 6]} s={0.4 + R(i + 4) * 0.25}
-      p={[x + (R(i + 8) - 0.5) * spread + Math.sin(f * 0.1 + i * 2) * 0.03, y0 + (y1 - y0) * u, z + (R(i + 2) - 0.5) * 0.15]}
-      r={[0, 0, f * 0.12 + i * 1.7]} />; })}
+  {Array.from({length: n}, (_, i) => { const u = (f * 0.036 + i / n) % 1;
+    return <Candy key={i} c={CANDY_COLS[i % 6]} s={0.48 + R(i + 4) * 0.3}
+      p={[x + (R(i + 8) - 0.5) * spread + Math.sin(f * 0.16 + i * 2) * 0.06, y0 + (y1 - y0) * u, z + (R(i + 2) - 0.5) * 0.15]}
+      r={[0, 0, f * 0.2 + i * 1.7]} />; })}
 </group>);
 /** candy pile mound */
 const CandyPile: React.FC<{p: V; s?: number; n?: number}> = ({p, s = 1, n = 12}) => (<group position={p} scale={[s, s, s]}>
@@ -182,26 +186,26 @@ const Shelf: React.FC<{p: V; seed?: number}> = ({p, seed = 0}) => (<group positi
 </group>);
 const Bunting: React.FC<{f: number; y?: number; z?: number}> = ({f, y = 3.0, z = -1.45}) => (<group>
   {Array.from({length: 13}, (_, i) => <Cone key={i} c={CANDY_COLS[i % 6]}
-    p={[-2.4 + i * 0.4, y - Math.sin(i / 12 * Math.PI) * 0.3, z]} s={[0.17, 0.32, 0.03]}
-    r={[Math.PI, 0, Math.sin(f * 0.09 + i * 1.3) * 0.16]} />)}
+    p={[-2.4 + i * 0.4, y - Math.sin(i / 12 * Math.PI) * 0.3 + Math.sin(f * 0.15 + i * 1.3) * 0.05, z]} s={[0.17, 0.32, 0.03]}
+    r={[Math.PI, 0, Math.sin(f * 0.15 + i * 1.3) * 0.32]} />)}
 </group>);
 const Flag: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = RED}) => (<group position={p}>
   <C c="#8a8f9a" p={[0, 1.5, 0]} s={[0.035, 3.0, 0.035]} />
   {Array.from({length: 4}, (_, i) => <B key={i} c={i < 2 ? c : '#ffffff'}
-    p={[0.16 + i * 0.17, 2.78 - (i >= 2 ? 0.22 : 0) + Math.sin(f * 0.14 + i * 1.1) * 0.045, 0]}
-    s={[0.18, 0.22, 0.03]} r={[0, Math.sin(f * 0.14 + i) * 0.35, 0]} />)}
+    p={[0.16 + i * 0.17, 2.78 - (i >= 2 ? 0.22 : 0) + Math.sin(f * 0.22 + i * 1.1) * 0.09, 0]}
+    s={[0.18, 0.22, 0.03]} r={[0, Math.sin(f * 0.22 + i) * 0.6, 0]} />)}
 </group>);
 const Steam: React.FC<{p: V; f: number; big?: number}> = ({p, f, big = 1}) => (<group position={p}>
-  {Array.from({length: 7}, (_, i) => { const u = ((f * 0.016 + i / 7) % 1);
-    return <Glow key={i} c="#ffffff" p={[Math.sin(f * 0.07 + i * 2.1) * 0.12 * big, u * 0.7 * big, 0.03]} s={(0.04 + u * 0.1) * big} />; })}
+  {Array.from({length: 7}, (_, i) => { const u = ((f * 0.028 + i / 7) % 1);
+    return <Glow key={i} c="#ffffff" p={[Math.sin(f * 0.12 + i * 2.1) * 0.13 * big, u * 0.8 * big, 0.03]} s={(0.032 + u * 0.075) * big} />; })}
 </group>);
 const Leaves: React.FC<{f: number; n?: number}> = ({f, n = 9}) => (<group>
-  {Array.from({length: n}, (_, i) => { const u = (f * 0.007 + i / n) % 1;
-    return <S key={i} c={i % 3 ? GREEN : LEMON} p={[-2.2 + ((i * 0.57 + f * 0.011) % 4.4), 2.8 - u * 2.5, -0.5 + (i % 3) * 0.5]}
-      s={[0.07, 0.035, 0.02]} r={[0, 0, f * 0.09 + i]} />; })}
+  {Array.from({length: n}, (_, i) => { const u = (f * 0.013 + i / n) % 1;
+    return <S key={i} c={i % 3 ? GREEN : LEMON} p={[-2.2 + ((i * 0.57 + f * 0.02) % 4.4), 2.8 - u * 2.5, -0.5 + (i % 3) * 0.5]}
+      s={[0.09, 0.045, 0.02]} r={[0, 0, f * 0.16 + i]} />; })}
 </group>);
 const Birds: React.FC<{f: number}> = ({f}) => (<group>
-  {[-1.8, -0.4, 1.2].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.035 + i * 2) * 0.3, 3.5 + i * 0.2, -2.7]}>
+  {[-1.8, -0.4, 1.2].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.06 + i * 2) * 0.55, 3.5 + i * 0.2 + Math.sin(f * 0.1 + i) * 0.12, -2.7]}>
     <B c="#3a2a1a" p={[-0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, 0.45 + Math.sin(f * 0.4 + i) * 0.25]} />
     <B c="#3a2a1a" p={[0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, -0.45 - Math.sin(f * 0.4 + i) * 0.25]} />
   </group>)}
@@ -214,17 +218,17 @@ const Tree: React.FC<{p: V; s?: number}> = ({p, s = 1}) => (<group position={p} 
   {Array.from({length: 8}, (_, i) => <Glow key={i} c={CANDY_COLS[i % 6]}
     p={[(R(i + 3) - 0.5) * 1.15, 1.4 + R(i + 9) * 0.65, 0.45]} s={0.055} />)}
 </group>);
-const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = PINK}) => (<group position={p}>
+const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = PINK}) => (<group position={[p[0] + Math.sin(f * 0.11 + p[0] * 3) * 0.09, p[1], p[2]]} rotation={[0, 0, Math.sin(f * 0.11 + p[0] * 3) * 0.14]}>
   <C c="#2e3138" p={[0, 0.42, 0]} s={[0.025, 0.85, 0.025]} />
   <Cone c={c} p={[0, 0, 0]} s={[0.36, 0.28, 0.36]} />
   <Glow c="#ffd98a" p={[0, -0.14, 0.03]} s={0.13 + 0.014 * Math.sin(f * 0.22)} />
 </group>);
 /** foreground candy piles framing the bottom corners (kills the empty band) */
-const FgCandy: React.FC<{seed?: number}> = ({seed = 0}) => (<group>
-  <CandyPile p={[-0.92, -0.2, 0.62]} s={0.55} n={7} />
-  <CandyPile p={[0.94, -0.2, 0.62]} s={0.52} n={7} />
-  <Candy c={CANDY_COLS[seed % 6]} p={[-0.62, -0.22, 0.82]} s={0.58} r={[0, 0, 0.5]} />
-  <Candy c={CANDY_COLS[(seed + 3) % 6]} p={[0.64, -0.24, 0.82]} s={0.54} r={[0, 0, -0.6]} />
+const FgCandy: React.FC<{seed?: number; f?: number}> = ({seed = 0, f = 0}) => (<group>
+  <CandyPile p={[-0.92, -0.2 + Math.abs(Math.sin(f * 0.14 + seed)) * 0.07, 0.62]} s={0.55} n={7} />
+  <CandyPile p={[0.94, -0.2 + Math.abs(Math.cos(f * 0.14 + seed)) * 0.07, 0.62]} s={0.52} n={7} />
+  <Candy c={CANDY_COLS[seed % 6]} p={[-0.62, -0.22 + Math.abs(Math.sin(f * 0.18 + seed * 2)) * 0.1, 0.82]} s={0.58} r={[0, 0, 0.5 + f * 0.03]} />
+  <Candy c={CANDY_COLS[(seed + 3) % 6]} p={[0.64, -0.24 + Math.abs(Math.cos(f * 0.18 + seed)) * 0.1, 0.82]} s={0.54} r={[0, 0, -0.6 - f * 0.03]} />
 </group>);
 const Sky: React.FC<{kind: 'day' | 'golden'}> = ({kind}) => (<group>
   <Tex id={'sky-' + kind} p={[0, 3.4, -3.45]} s={[11, 4.6]} draw={kind === 'golden' ? skyGolden : skyDay} basic />
@@ -253,7 +257,7 @@ const Coin: React.FC<{p: V; s?: number; r?: V}> = ({p, s = 1, r}) =>
   <C c="#f2b63a" p={p} s={[0.11 * s, 0.035 * s, 0.11 * s]} r={r} />;
 /** big market scale with swinging beam + dial needle */
 const Scale: React.FC<{p: V; f: number}> = ({p, f}) => {
-  const sway = Math.sin(f * 0.11) * 0.16;
+  const sway = Math.sin(f * 0.17) * 0.27;
   return <group position={p}>
     <B c={RED} p={[0, 0.08, 0]} s={[0.85, 0.16, 0.55]} />
     <C c="#8a8f9a" p={[0, 0.62, 0]} s={[0.05, 0.95, 0.05]} />
@@ -269,14 +273,14 @@ const Scale: React.FC<{p: V; f: number}> = ({p, f}) => {
     </group>
     <group position={[0, 0.52, 0.3]}>
       <Tex id="dial" p={[0, 0, 0]} s={[0.52, 0.52]} draw={dialTex} basic />
-      <B c={RED} p={[Math.sin(f * 0.11) * 0.09, 0.05, 0.03]} s={[0.035, 0.34, 0.02]} r={[0, 0, -Math.sin(f * 0.11) * 0.85]} />
+      <B c={RED} p={[Math.sin(f * 0.17) * 0.13, 0.05, 0.03]} s={[0.04, 0.38, 0.02]} r={[0, 0, -Math.sin(f * 0.17) * 1.25]} />
       <Glow c="#2a2018" p={[0, 0, 0.04]} s={0.04} />
     </group>
   </group>;
 };
 /** bicycle crossing (wheels spin) */
 const Bike: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = PINK}) => (<group position={p}>
-  {[-0.42, 0.42].map((x, i) => <group key={i} position={[x, 0.34, 0]} rotation={[0, 0, -f * 0.22]}>
+  {[-0.42, 0.42].map((x, i) => <group key={i} position={[x, 0.34, 0]} rotation={[0, 0, -f * 0.34]}>
     <Tor c="#2a2018" p={[0, 0, 0]} s={0.33} />
     {[0, 1, 2].map((k) => <B key={k} c="#8a8f9a" p={[0, 0, 0]} s={[0.62, 0.03, 0.03]} r={[0, 0, k * Math.PI / 3]} />)}
   </group>)}
@@ -293,7 +297,7 @@ const Angkot: React.FC<{p: V; f: number}> = ({p, f}) => (<group position={p}>
   <B c={TEAL} p={[0, 0.32, 0]} s={[1.95, 0.3, 0.85]} />
   {[-0.62, -0.05, 0.52].map((x, i) => <B key={i} c="#bff0fa" p={[x, 0.92, 0.42]} s={[0.44, 0.42, 0.04]} />)}
   <Sign text="ANGKOT" p={[0, 1.32, 0.42]} w={0.85} h={0.24} bg={TEAL} />
-  {[-0.62, 0.62].map((x, i) => <group key={'w' + i} position={[x, 0.24, 0.42]} rotation={[0, 0, f * 0.2]}>
+  {[-0.62, 0.62].map((x, i) => <group key={'w' + i} position={[x, 0.24, 0.42]} rotation={[0, 0, f * 0.32]}>
     <C c="#2a2018" p={[0, 0, 0]} s={[0.24, 0.08, 0.24]} r={[Math.PI / 2, 0, 0]} />
     <Glow c="#c8ced8" p={[0, 0, 0.05]} s={0.08} />
   </group>)}
@@ -343,7 +347,7 @@ const Kelas: React.FC<{f: number}> = ({f}) => (<group>
   </group>
   <group position={[1.85, 2.5, -1.8]}>
     <Tor c="#8a8f9a" p={[0, 0, 0]} s={0.42} />
-    <group rotation={[0, 0, f * 0.55]}>
+    <group rotation={[0, 0, f * 0.85]}>
       {[0, 1, 2].map((i) => <S key={i} c="#c8ced8" p={[Math.cos(i * 2.1) * 0.22, Math.sin(i * 2.1) * 0.22, 0.02]} s={[0.2, 0.11, 0.03]} r={[0, 0, i * 2.1]} />)}
     </group>
     <Glow c={PINK} p={[0, 0, 0.05]} s={0.09} />
@@ -387,13 +391,13 @@ export const SetBefore: React.FC<P> = ({f}) => {
   const lift = liftOf(lf);
   switch (name) {
     case 'hooktuang': {
-      const tilt = -0.85 + Math.sin(lf * 0.11) * 0.12;
+      const tilt = -0.85 + Math.sin(lf * 0.17) * 0.2;
       return <group>
         <Kantin sign="KANTIN SEKOLAH" f={f} />
         <Jar p={[0.02, 1.52, 0.02]} s={0.78} fill={0.9} r={[0, 0, tilt]} />
-        <CandyFall f={f} x={0.14} y0={1.3} y1={0.68} z={0.08} n={13} spread={0.26} />
+        <CandyFall f={f} x={0.14} y0={1.35} y1={0.62} z={0.08} n={20} spread={0.4} />
         <CandyPile p={[0.12, 0.02, 0.15]} s={0.75} n={8} />
-        <FgCandy seed={1} />
+        <FgCandy seed={1} f={f} />
       </group>; }
     case 'pulangpermen': {
       const cx = -1.25 + ease * 1.5, px = -1.7 + ease * 1.35;
@@ -415,7 +419,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Leaves f={f} />
         <CandyPile p={[-0.8, -0.02, 0.45]} s={0.75} n={9} />
         <CandyPile p={[0.85, -0.02, 0.45]} s={0.7} n={9} />
-        <FgCandy seed={2} />
+        <FgCandy seed={2} f={f} />
       </group>; }
     case 'lacipenuh': {
       const slide = sm(t / 0.45);
@@ -423,23 +427,24 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Kantin sign="LACI PENUH" f={f} stripe={MINT} />
         <group position={[0, 0.35, -0.55]}>
           <B c={WOOD_D} p={[0, 0.35, -0.25]} s={[2.3, 1.15, 0.7]} />
-          <group position={[0, 0.52, -0.1 + slide * 0.55]}>
+          <group position={[Math.sin(f * 0.13) * 0.05, 0.52 + Math.abs(Math.sin(f * 0.17)) * 0.04, -0.1 + slide * 0.55]}>
             <B c={WOOD} p={[0, 0, 0]} s={[1.75, 0.42, 0.85]} />
             <B c={PINK_D} p={[0, -0.02, 0.45]} s={[1.75, 0.38, 0.07]} />
             <Sign text="UANG KEMBALIAN" p={[0, -0.04, 0.5]} w={1.15} h={0.24} bg={CREAM} fg={PINK_D} />
             <Glow c={LEMON} p={[0.66, 0.02, 0.52]} s={0.07} />
             {Array.from({length: 9}, (_, i) => <Bill key={'b' + i} label={i % 3 ? '5RB' : '10RB'}
               col={i % 3 ? '#2f9a5a' : GRAPE} s={0.95}
-              p={[-0.8 + (i % 3) * 0.75, 0.3 + Math.floor(i / 3) * 0.1 + Math.abs(Math.sin(f * 0.16 + i * 1.8)) * 0.09, 0.05]}
+              p={[-0.8 + (i % 3) * 0.75, 0.3 + Math.floor(i / 3) * 0.1 + Math.abs(Math.sin(f * 0.24 + i * 1.8)) * 0.17, 0.05]}
               r={[0, 0, (R(i + 2) - 0.5) * 0.5]} />)}
             {Array.from({length: 12}, (_, i) => <Coin key={'c' + i} s={1.25}
-              p={[-0.9 + (i % 6) * 0.36, 0.34 + Math.abs(Math.sin(f * 0.2 + i * 2.2)) * 0.16, 0.32]}
-              r={[f * 0.1 + i, 0, 0]} />)}
+              p={[-0.9 + (i % 6) * 0.36, 0.34 + Math.abs(Math.sin(f * 0.3 + i * 2.2)) * 0.26, 0.32]}
+              r={[f * 0.18 + i, 0, 0]} />)}
           </group>
         </group>
-        <CandyFall f={f} x={-0.95} y0={2.1} y1={0.9} z={0.15} n={7} spread={0.25} />
+        <CandyFall f={f} x={-0.95} y0={2.1} y1={0.9} z={0.15} n={12} spread={0.4} />
+        <CandyFall f={f} x={0.95} y0={2.2} y1={0.85} z={0.1} n={10} spread={0.35} />
         <CandyPile p={[0, -0.05, 0.55]} s={0.85} n={10} />
-        <FgCandy seed={3} />
+        <FgCandy seed={3} f={f} />
       </group>; }
     case 'antrepanjang':
       return <group>
@@ -458,28 +463,29 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <CandyFall f={f} x={1.05} y0={1.9} y1={1.25} z={-0.6} n={6} spread={0.3} />
         <CandyPile p={[-0.75, -0.02, 0.5]} s={0.8} n={9} />
         <CandyPile p={[0.8, -0.02, 0.5]} s={0.75} n={9} />
-        <FgCandy seed={4} />
+        <FgCandy seed={4} f={f} />
       </group>;
     case 'bayarharga':
       return <group>
         <Kantin sign="GORENGAN" f={f} stripe={LEMON} />
-        <group position={[-0.4, 1.12, -0.55]} rotation={[0, 0.06, Math.sin(f * 0.08) * 0.03]}>
+        <group position={[-0.4 + Math.sin(f * 0.1) * 0.07, 1.12 + Math.sin(f * 0.13) * 0.05, -0.55]} rotation={[0, 0.06, Math.sin(f * 0.12) * 0.07]}>
           <B c={WOOD_D} p={[0, 0, -0.05]} s={[1.02, 1.35, 0.08]} />
           <Sign text="GORENGAN|3RB" p={[0, 0.18, 0.02]} w={0.9} h={0.78} bg="#2e3138" fg="#ffe98a" />
           <Sign text="ES TEH 2RB" p={[0, -0.46, 0.02]} w={0.84} h={0.3} bg={TEAL} />
         </group>
-        <group position={[0.52, 1.3 + Math.sin(f * 0.14) * 0.09, -0.35]} rotation={[0, -0.12, -0.18 + Math.sin(f * 0.14) * 0.16]}>
+        <group position={[0.52 + Math.sin(f * 0.16) * 0.12, 1.3 + Math.sin(f * 0.2) * 0.17, -0.35]} rotation={[0, -0.12, -0.18 + Math.sin(f * 0.2) * 0.3]}>
           <Bill label="5RB" s={1.45} p={[0, 0, 0]} />
         </group>
         <group position={[0.35, 0.42, -0.1]}>
           <B c="#c8ced8" p={[0, 0, 0]} s={[1.5, 0.08, 0.7]} />
           {Array.from({length: 9}, (_, i) => <S key={i} c={[ORANGE, '#e8a83a', '#c6530d'][i % 3]}
-            p={[-0.55 + (i % 3) * 0.5, 0.14 + Math.abs(Math.sin(f * 0.15 + i * 2)) * 0.05, -0.18 + Math.floor(i / 3) * 0.2]}
+            p={[-0.55 + (i % 3) * 0.5, 0.14 + Math.abs(Math.sin(f * 0.24 + i * 2)) * 0.14, -0.18 + Math.floor(i / 3) * 0.2]}
             s={[0.17, 0.12, 0.15]} />)}
         </group>
-        <Steam p={[0.05, 0.6, -0.05]} f={f} big={0.65} />
-        <CandyFall f={f} x={0.95} y0={2.0} y1={0.75} z={0.1} n={8} spread={0.3} />
-        <FgCandy seed={5} />
+        <Steam p={[0.05, 0.6, -0.05]} f={f} big={0.6} />
+        <CandyFall f={f} x={0.95} y0={2.0} y1={0.75} z={0.1} n={14} spread={0.45} />
+        <CandyFall f={f} x={-1.0} y0={2.15} y1={0.8} z={0.12} n={10} spread={0.35} />
+        <FgCandy seed={5} f={f} />
       </group>;
     case 'duapermen': {
       const give = sm(t / 0.5);
@@ -490,7 +496,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Candy c={MINT} p={[-0.02 + give * 0.24, 0.88 + Math.cos(f * 0.13) * 0.05, 0.08]} s={1.2} r={[0, 0, -f * 0.05]} />
         <Candy c={GRAPE} p={[0.42, 1.62 + Math.abs(Math.sin(f * 0.18)) * 0.18, -0.25]} s={1.0} r={[0, 0, f * 0.1]} />
         <CandyFall f={f} x={-1.25} y0={2.05} y1={1.35} z={-0.35} n={6} spread={0.3} />
-        <FgCandy seed={0} />
+        <FgCandy seed={0} f={f} />
       </group>; }
     case 'kotakpensil':
       return <group>
@@ -502,7 +508,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
           <CandyPile p={[0, 0.17, 0]} s={0.68} n={11} />
         </group>
         <CandyFall f={f} x={-0.08} y0={1.3} y1={0.78} z={-0.3} n={12} spread={0.35} />
-        <FgCandy seed={1} />
+        <FgCandy seed={1} f={f} />
       </group>;
     case 'menararoboh': {
       const fall = sm((t - 0.25) / 0.55);
@@ -523,7 +529,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
               r={[0, 0, fall * (2 + i)]} />; })}
         </group>
         <CandyFall f={f} x={-0.95} y0={1.9} y1={0.8} z={0.0} n={6} spread={0.3} />
-        <FgCandy seed={2} />
+        <FgCandy seed={2} f={f} />
       </group>; }
     case 'hitungtimbang':
       return <group>
@@ -539,11 +545,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
           <CandyPile p={[-0.68, 0.48, 0.12]} s={0.8} n={9} />
         </group>
         <Sign text="TIMBANG DULU" p={[-0.3, 2.32, -1.6]} w={1.1} h={0.4} bg={RED} />
+        <CandyFall f={f} x={0.32} y0={2.0} y1={1.2} z={-0.35} n={9} spread={0.4} />
         <Bunting f={f} y={2.95} z={-1.3} />
         <Leaves f={f} />
         <CandyPile p={[-0.8, -0.02, 0.45]} s={0.75} n={9} />
         <CandyPile p={[0.85, -0.02, 0.45]} s={0.7} n={9} />
-        <FgCandy seed={3} />
+        <FgCandy seed={3} f={f} />
       </group>;
     case 'tukargerbang': {
       const bx = 2.6 - ease * 5.2;
@@ -561,7 +568,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Candy c={LEMON} p={[0.16 - swap * 0.32, 0.98 + Math.cos(lf * 0.16) * 0.08, 0.06]} s={1.0} r={[0, 0, -f * 0.08]} />
         <Bike p={[bx, 0, -1.05]} f={f} c={MINT} />
         <Leaves f={f} n={8} />
-        <FgCandy seed={4} />
+        <FgCandy seed={4} f={f} />
       </group>; }
     case 'gorengangkat': {
       const angkatStart = Math.round((shotAt(f).len) * 0.5);
@@ -575,17 +582,17 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <group position={[0.3, 0, -0.42]}>
           <B c="#5a606e" p={[0, 0.32, 0]} s={[1.15, 0.64, 0.85]} />
           {Array.from({length: 5}, (_, i) => <Cone key={i} c={i % 2 ? ORANGE : LEMON}
-            p={[-0.36 + i * 0.18, 0.72 + Math.sin(f * 0.3 + i * 1.9) * 0.06, 0.3]} s={[0.11, 0.34, 0.11]} />)}
+            p={[-0.36 + i * 0.18, 0.72 + Math.sin(f * 0.42 + i * 1.9) * 0.11, 0.3]} s={[0.12, 0.42, 0.12]} />)}
           <S c="#2a2018" p={[0, 0.88, 0]} s={[0.62, 0.24, 0.55]} />
           {Array.from({length: 10}, (_, i) => <S key={'g' + i} c={[ORANGE, '#e8a83a', '#c6530d'][i % 3]}
-            p={[-0.42 + (i % 5) * 0.21, 1.02 + Math.abs(Math.sin(f * 0.17 + i * 2.1)) * 0.17, -0.18 + Math.floor(i / 5) * 0.34]}
+            p={[-0.42 + (i % 5) * 0.21, 1.02 + Math.abs(Math.sin(f * 0.26 + i * 2.1)) * 0.26, -0.18 + Math.floor(i / 5) * 0.34]}
             s={[0.11, 0.09, 0.11]} />)}
           <Steam p={[0, 1.15, 0]} f={f} big={1.35} />
         </group>
         <Jar p={[0.28, 0.48 + lift2 * 0.58, -0.18]} s={0.88} fill={0.92} r={[0, 0, (1 - lift2) * 0.05]} />
         <Bunting f={f} y={3.05} z={-1.5} />
         <LampHang p={[0, 3.05, -0.7]} f={f} c={ORANGE} />
-        <FgCandy seed={5} />
+        <FgCandy seed={5} f={f} />
       </group>; }
     case 'laribukakantin': {
       const cx = -1.3 + ease * 1.6;
@@ -597,14 +604,14 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Jar p={[cx + 0.32, 1.32 + Math.abs(Math.sin(lf * 0.34)) * 0.07, -0.35]} s={0.76} fill={0.92} r={[0, 0, Math.sin(lf * 0.17) * 0.1]} />
         <CandyFall f={f} x={cx - 0.4} y0={1.6} y1={0.5} z={-0.55} n={8} spread={0.45} />
         <Leaves f={f} />
-        <FgCandy seed={0} />
+        <FgCandy seed={0} f={f} />
       </group>; }
     case 'pasarkarung':
       return <group>
         <Pasar sign="PERMEN KILOAN" f={f} />
         <Sack p={[0.22, 0.08 + lift * 0.55, -0.5]} s={0.8} r={[0, 0, (1 - lift) * 0.07]} />
         <CandyFall f={f} x={0.55} y0={1.6} y1={0.55} z={0.05} n={8} spread={0.4} />
-        <FgCandy seed={1} />
+        <FgCandy seed={1} f={f} />
       </group>;
     case 'pikuljalan': {
       const cx = -1.3 + ease * 1.6;
@@ -625,7 +632,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Sack p={[cx - 0.22, 0.66 + Math.abs(Math.sin(lf * 0.34)) * 0.07, -0.38]} s={0.85} r={[0, 0, 0.32 + Math.sin(lf * 0.17) * 0.08]} />
         <Bike p={[2.4 - ease * 4.6, 0, -0.82]} f={f} c={LEMON} />
         <Leaves f={f} />
-        <FgCandy seed={2} />
+        <FgCandy seed={2} f={f} />
       </group>; }
     case 'nahpapan':
       return <group>
@@ -635,49 +642,51 @@ export const SetBefore: React.FC<P> = ({f}) => {
           <Tex id="board10" p={[0, 0, 0.02]} s={[1.42, 1.08]} draw={board10Tex} basic />
         </group>
         <Jar p={[-1.35, 1.28, -0.7]} s={1.0} fill={0.9} />
-        <CandyFall f={f} x={0.35} y0={2.5} y1={0.9} z={0.15} n={13} spread={1.1} />
-        <FgCandy seed={3} />
+        <CandyFall f={f} x={0.35} y0={2.5} y1={0.85} z={0.15} n={15} spread={1.1} />
+        <FgCandy seed={3} f={f} />
       </group>;
     case 'bukutabungan': {
-      const press = Math.pow(Math.abs(Math.sin(lf * 0.14)), 1.5);
+      const press = Math.pow(Math.abs(Math.sin(lf * 0.23)), 1.5);
       return <group>
         <Kantin sign="TABUNGAN" f={f} stripe={TEAL} />
-        <group position={[-0.18, 1.05, -0.55]} rotation={[0, 0.05, -0.02]}>
+        <group position={[-0.18 + Math.sin(f * 0.09) * 0.06, 1.05 + Math.sin(f * 0.12) * 0.045, -0.55]} rotation={[0, 0.05, -0.02 + Math.sin(f * 0.09) * 0.045]}>
           <B c={PINK_D} p={[0, 0, -0.05]} s={[1.42, 1.62, 0.09]} />
           <Tex id="ledger" p={[0, 0, 0.02]} s={[1.3, 1.5]} draw={ledgerTex} basic />
         </group>
-        <group position={[0.62, 1.62 - press * 0.42, -0.3]}>
+        <group position={[0.62 + Math.sin(lf * 0.23) * 0.08, 1.72 - press * 0.58, -0.3]} rotation={[0, 0, Math.sin(lf * 0.23) * 0.12]}>
           <C c={RED} p={[0, 0.22, 0]} s={[0.09, 0.34, 0.09]} />
           <S c={RED} p={[0, 0.44, 0]} s={[0.13, 0.1, 0.13]} />
           <B c={WOOD_D} p={[0, 0, 0]} s={[0.52, 0.14, 0.4]} />
           <Sign text="LUNAS" p={[0, -0.02, 0.21]} w={0.46} h={0.16} bg={CREAM} fg={RED} />
         </group>
         <Jar p={[0.85, 0.62, -0.45]} s={0.9} fill={0.55 + t * 0.35} label="TABUNGAN" />
-        <CandyFall f={f} x={0.85} y0={1.75} y1={1.05} z={-0.25} n={9} spread={0.3} />
-        <FgCandy seed={4} />
+        <CandyFall f={f} x={0.85} y0={1.9} y1={1.05} z={-0.25} n={15} spread={0.45} />
+        <CandyFall f={f} x={-1.0} y0={2.2} y1={0.85} z={0.12} n={10} spread={0.35} />
+        <FgCandy seed={4} f={f} />
       </group>; }
     case 'papanecu': {
-      const pointY = 1.45 - (0.5 + 0.5 * Math.sin(lf * 0.1)) * 0.75;
+      const pointY = 1.52 - (0.5 + 0.5 * Math.sin(lf * 0.18)) * 0.9;
       return <group>
         <Kantin sign="PAPAN KANTIN" f={f} stripe={PINK} />
-        <group position={[-0.28, 1.1, -0.6]}>
+        <group position={[-0.28 + Math.sin(f * 0.1) * 0.08, 1.1 + Math.sin(f * 0.13) * 0.05, -0.6]} rotation={[0, Math.sin(f * 0.1) * 0.06, Math.sin(f * 0.1) * 0.04]}>
           <B c={WOOD_D} p={[0, 0, -0.05]} s={[1.62, 1.5, 0.09]} />
           <Tex id="board10" p={[0, 0, 0.02]} s={[1.48, 1.36]} draw={board10Tex} basic />
         </group>
-        <group position={[0.95, 1.12, -0.65]} rotation={[0, -0.08, 0]}>
+        <group position={[0.95, 1.12 + Math.cos(f * 0.12) * 0.06, -0.65]} rotation={[0, -0.08, Math.cos(f * 0.12) * 0.05]}>
           <B c={WOOD_D} p={[0, 0, -0.04]} s={[0.82, 1.3, 0.07]} />
           <Sign text="HARGA|3RB|2RB|5RB" p={[0, 0, 0.02]} w={0.72} h={1.18} bg="#2e3138" fg="#ffe98a" />
         </group>
-        <group position={[0.52, pointY, -0.25]}>
+        <group position={[0.52 + Math.sin(lf * 0.18) * 0.14, pointY, -0.25]} rotation={[0, 0, Math.sin(lf * 0.18) * 0.25]}>
           <B c="#f2b63a" p={[0.22, -0.1, 0]} s={[0.55, 0.09, 0.09]} r={[0, 0, -0.45]} />
           <S c="#f8e6d6" p={[0, 0, 0]} s={[0.13, 0.13, 0.11]} />
           <Glow c={LEMON} p={[-0.16, 0.05, 0.05]} s={0.06 + 0.02 * Math.sin(f * 0.3)} />
         </group>
         {Array.from({length: 7}, (_, i) => <Glow key={i} c={LEMON}
           p={[-0.95 + (i % 4) * 0.55, 0.55 + Math.floor(i / 4) * 1.15 + Math.sin(f * 0.2 + i * 2) * 0.05, -0.25]}
-          s={0.045 + 0.02 * Math.abs(Math.sin(f * 0.25 + i))} />)}
-        <CandyFall f={f} x={1.05} y0={2.1} y1={0.8} z={0.05} n={7} spread={0.3} />
-        <FgCandy seed={5} />
+          s={0.07 + 0.035 * Math.abs(Math.sin(f * 0.35 + i))} />)}
+        <CandyFall f={f} x={1.05} y0={2.1} y1={0.8} z={0.05} n={14} spread={0.45} />
+        <CandyFall f={f} x={-1.05} y0={2.2} y1={0.85} z={0.12} n={10} spread={0.35} />
+        <FgCandy seed={5} f={f} />
       </group>; }
     case 'piringnasi': {
       const cx = -1.05 + ease * 1.1;
@@ -703,7 +712,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         </group>
         <Bunting f={f} y={3.05} z={-1.5} />
         <LampHang p={[0, 3.05, -0.7]} f={f} c={MINT} />
-        <FgCandy seed={0} />
+        <FgCandy seed={0} f={f} />
       </group>; }
     case 'tukartoples': {
       const give = sm(t / 0.55);
@@ -711,24 +720,26 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Kantin sign="MAKAN GRATIS!" f={f} stripe={LEMON} />
         <Jar p={[-0.12 + give * 0.18, 0.58 + give * 0.28 + Math.sin(f * 0.12) * 0.03, -0.18]} s={0.68} fill={0.98} label="PENUH" />
         <CandyFall f={f} x={0.55} y0={2.2} y1={1.15} z={0.1} n={10} spread={0.7} />
-        <FgCandy seed={1} />
+        <FgCandy seed={1} f={f} />
       </group>; }
     case 'makanbersama':
       return <group>
         <Kantin sign="MAKAN BERSAMA" f={f} stripe={MINT} />
-        {[-0.12, 0.68].map((x, i) => <group key={i} position={[x, -0.1, 0.02]}>
-          <B c={WOOD} p={[0, 0.52, 0]} s={[1.05, 0.08, 0.7]} />
+        {[0.08, 0.88].map((x, i) => <group key={i} position={[x, -0.14, 0.18]}>
+          <B c={WOOD} p={[0, 0.52, 0]} s={[0.78, 0.07, 0.55]} />
           {[[-0.44, -0.26], [0.44, -0.26], [-0.44, 0.26], [0.44, 0.26]].map(([lx, lz], k) =>
             <B key={k} c={WOOD_D} p={[lx, 0.26, lz]} s={[0.07, 0.52, 0.07]} />)}
-          <C c="#ffffff" p={[-0.2, 0.62, 0.05]} s={[0.2, 0.07, 0.2]} />
-          <S c="#ffffff" p={[-0.2, 0.72, 0.05]} s={[0.16, 0.11, 0.16]} />
+          <C c="#ffffff" p={[-0.15, 0.6, 0.05]} s={[0.13, 0.05, 0.13]} />
+          <S c="#ffffff" p={[-0.15, 0.68, 0.05]} s={[0.1, 0.08, 0.1]} />
           <S c={ORANGE} p={[-0.08, 0.68, 0.14]} s={[0.09, 0.07, 0.09]} />
           <C c={PINK} p={[0.28, 0.68, -0.05]} s={[0.09, 0.24, 0.09]} />
-          <Steam p={[-0.2, 0.8, 0.08]} f={f + i * 11} big={0.42} />
+          <Steam p={[-0.2, 0.8, 0.08]} f={f + i * 11} big={0.5} />
         </group>)}
-        <CandyPile p={[0.0, 0.5, 0.02]} s={0.58} n={9} />
-        <CandyFall f={f} x={-0.9} y0={2.2} y1={1.0} z={0.1} n={7} spread={0.35} />
-        <FgCandy seed={2} />
+        <CandyPile p={[0.0, 0.5 + Math.abs(Math.sin(f * 0.16)) * 0.06, 0.02]} s={0.58} n={9} />
+        <CandyFall f={f} x={-0.9} y0={2.2} y1={1.0} z={0.1} n={13} spread={0.45} />
+        <CandyFall f={f} x={0.95} y0={2.3} y1={1.0} z={0.08} n={11} spread={0.4} />
+        <Steam p={[0.45, 0.75, 0.25]} f={f + 5} big={0.5} />
+        <FgCandy seed={2} f={f} />
       </group>;
     case 'uangbesar':
       return <group>
@@ -739,12 +750,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <group position={[0.02, 2.02 + Math.cos(f * 0.15) * 0.08, -0.35]} rotation={[0, 0, 0.2 + Math.cos(f * 0.15) * 0.2]}>
           <Bill label="100RB" col={RED} s={0.98} p={[0, 0, 0]} />
         </group>
-        {Array.from({length: 8}, (_, i) => { const u = (f * 0.014 + i / 8) % 1;
+        {Array.from({length: 8}, (_, i) => { const u = (f * 0.024 + i / 8) % 1;
           return <Bill key={i} label={i % 2 ? '20RB' : '50RB'} col={i % 2 ? '#2f9a5a' : '#3a7fd0'} s={0.52}
-            p={[-1.3 + ((i * 0.47 + f * 0.012) % 2.7), 2.6 - u * 1.15, -0.65 + (i % 3) * 0.18]}
+            p={[-1.3 + ((i * 0.47 + f * 0.02) % 2.7), 2.6 - u * 1.35, -0.65 + (i % 3) * 0.18]}
             r={[Math.sin(f * 0.1 + i) * 0.5, 0, f * 0.06 + i]} />; })}
         <Jar p={[0.95, 1.25, -0.7]} s={0.95} fill={0.75} />
-        <FgCandy seed={3} />
+        <FgCandy seed={3} f={f} />
       </group>;
     case 'antrelompat':
       return <group>
@@ -753,20 +764,21 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <B c="#e8d8a8" p={[0, 0.04, -0.35]} s={[7.0, 0.08, 1.9]} />
         <School f={f} sign="KANTIN" />
         <Jar p={[-0.38, 1.45, -0.2]} s={0.88} fill={0.8} r={[0, 0, -0.8 + Math.sin(lf * 0.11) * 0.12]} />
-        <CandyFall f={f} x={0.35} y0={1.85} y1={0.55} z={0.12} n={18} spread={1.15} />
+        <CandyFall f={f} x={0.35} y0={1.95} y1={0.5} z={0.12} n={24} spread={1.3} />
         <Bunting f={f} y={2.95} z={-1.25} />
         <Leaves f={f} n={7} />
-        <FgCandy seed={4} />
+        <FgCandy seed={4} f={f} />
       </group>;
     case 'topleskosong': {
-      const shake = Math.sin(lf * 0.35) * 0.14;
+      const shake = Math.sin(lf * 0.42) * 0.23;
       const roll = sm((t - 0.35) / 0.55);
       return <group>
         <Kantin sign="KOSONG!" f={f} stripe={RED} />
-        <Jar p={[0.15, 1.12 + lift * 0.22, -0.5]} s={1.55} fill={0.04} r={[0, 0, Math.PI + shake]} label="KOSONG" />
-        <Candy c={PINK} p={[0.15 + roll * 0.85, 0.42 - roll * 0.3 + Math.abs(Math.sin(roll * 9)) * 0.08, 0.05]} s={1.6} r={[0, 0, roll * 7]} />
-        <CandyFall f={f} x={-1.05} y0={2.1} y1={0.9} z={0.1} n={6} spread={0.3} />
-        <FgCandy seed={5} />
+        <Jar p={[0.15 + Math.sin(lf * 0.42) * 0.07, 1.12 + lift * 0.34, -0.5]} s={1.55} fill={0.04} r={[0, 0, Math.PI + shake]} label="KOSONG" />
+        <Candy c={PINK} p={[0.15 + roll * 0.95, 0.42 - roll * 0.3 + Math.abs(Math.sin(roll * 12)) * 0.16, 0.05]} s={1.6} r={[0, 0, roll * 7]} />
+        <CandyFall f={f} x={-1.05} y0={2.1} y1={0.9} z={0.1} n={12} spread={0.4} />
+        <CandyFall f={f} x={1.05} y0={2.2} y1={0.85} z={0.12} n={10} spread={0.35} />
+        <FgCandy seed={5} f={f} />
       </group>; }
     case 'laribelilagi': {
       const cx = -1.35 + ease * 1.7;
@@ -787,7 +799,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         </group>
         <Bike p={[bx, 0, -1.05]} f={f} c={PINK} />
         <Leaves f={f} />
-        <FgCandy seed={0} />
+        <FgCandy seed={0} f={f} />
       </group>; }
     default:
       return <group><Sky kind="day" /><Floor id="floor-grass" draw={grassPaint} /><FgCandy /></group>;

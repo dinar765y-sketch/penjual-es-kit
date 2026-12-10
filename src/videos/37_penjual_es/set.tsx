@@ -6,6 +6,9 @@
 // in EVERY shot (pennant flags, passing motorbike/bicycle, falling leaves, drifting
 // clouds, freezer cold vapour, wall fan, swinging bell/board, running cat).
 // Kit primitives + canvas only. DOF engine OFF (sharp everywhere).
+// RESTAGE v2 (motion 19.3->25): secondary motion faster/bigger everywhere (flags, leaves,
+// clouds, vapour, motor, fan, bell, fg ice), ECU props move hard (board swing, hand take
+// earlier+bigger, sticker flap + door swing, vapour bursts), lift cycle 54->38f.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
@@ -104,7 +107,7 @@ const posterTex = (title: string, col: string) => (g: G, w: number, h: number) =
 };
 // ---------- moving background elements (motion in every shot) ----------
 const Clouds: React.FC<{f: number; dark?: boolean}> = ({f, dark}) => (<group>
-  {[0, 1, 2].map((i) => { const x = -3.4 + ((f * 0.008 + i * 2.6) % 7.2);
+  {[0, 1, 2].map((i) => { const x = -3.4 + ((f * 0.017 + i * 2.6) % 7.2);
     return <group key={i} position={[x, 3.55 + i * 0.32, -3.15]}>
       <S c={dark ? '#2a3060' : '#ffffff'} p={[0, 0, 0]} s={[0.62, 0.2, 0.18]} />
       <S c={dark ? '#343a70' : '#ffffff'} p={[0.42, 0.09, 0]} s={[0.44, 0.17, 0.16]} />
@@ -112,9 +115,9 @@ const Clouds: React.FC<{f: number; dark?: boolean}> = ({f, dark}) => (<group>
     </group>; })}
 </group>);
 const Birds: React.FC<{f: number}> = ({f}) => (<group>
-  {[-1.8, -0.4, 1.2].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.03 + i * 2) * 0.3 + (f * 0.004 % 1.2), 3.3 + i * 0.24, -2.7]}>
-    <B c="#24304a" p={[-0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, 0.45 + Math.sin(f * 0.4 + i) * 0.25]} />
-    <B c="#24304a" p={[0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, -0.45 - Math.sin(f * 0.4 + i) * 0.25]} />
+  {[-1.8, -0.4, 1.2].map((x, i) => <group key={i} position={[x + Math.sin(f * 0.05 + i * 2) * 0.42 + (f * 0.009 % 1.6), 3.3 + i * 0.24 + Math.sin(f * 0.09 + i) * 0.08, -2.7]}>
+    <B c="#24304a" p={[-0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, 0.5 + Math.sin(f * 0.65 + i) * 0.4]} />
+    <B c="#24304a" p={[0.11, 0, 0]} s={[0.24, 0.035, 0.035]} r={[0, 0, -0.5 - Math.sin(f * 0.65 + i) * 0.4]} />
   </group>)}
 </group>);
 /** pennant flag string, every flag fluttering */
@@ -123,26 +126,26 @@ const Umbul: React.FC<{f: number; y?: number; z?: number; n?: number}> = ({f, y 
     const x = -2.7 + i * (5.4 / (n - 1));
     const sag = Math.sin(i / (n - 1) * Math.PI) * 0.34;
     return <Cone key={i} c={ES_COLS[i % ES_COLS.length]}
-      p={[x, y - sag, z]} s={[0.17, 0.34, 0.03]}
-      r={[Math.PI + Math.sin(f * 0.16 + i * 1.3) * 0.28, Math.sin(f * 0.11 + i) * 0.3, Math.sin(f * 0.14 + i * 0.9) * 0.22]} />;
+      p={[x, y - sag + Math.sin(f * 0.22 + i * 1.3) * 0.045, z]} s={[0.2, 0.4, 0.03]}
+      r={[Math.PI + Math.sin(f * 0.26 + i * 1.3) * 0.5, Math.sin(f * 0.19 + i) * 0.55, Math.sin(f * 0.23 + i * 0.9) * 0.4]} />;
   })}
 </group>);
 /** falling leaves / paper scraps */
 const Daun: React.FC<{f: number; n?: number; cols?: string[]}> = ({f, n = 9, cols = [GREEN, YE, MAG, '#ffffff']}) => (<group>
-  {Array.from({length: n}, (_, i) => { const u = (f * 0.007 + i / n) % 1;
+  {Array.from({length: n}, (_, i) => { const u = (f * 0.013 + i / n) % 1;
     return <S key={i} c={cols[i % cols.length]}
-      p={[-2.2 + ((i * 0.57 + f * 0.01) % 4.6), 2.9 - u * 2.7, -0.6 + (i % 3) * 0.55]}
-      s={[0.06, 0.032, 0.02]} r={[f * 0.06 + i, 0, f * 0.09 + i * 2]} />; })}
+      p={[-2.2 + ((i * 0.57 + f * 0.02) % 4.6), 2.9 - u * 2.7, -0.6 + (i % 3) * 0.55]}
+      s={[0.085, 0.045, 0.02]} r={[f * 0.11 + i, 0, f * 0.16 + i * 2]} />; })}
 </group>);
 /** cold vapour puffs rising + expanding */
 const Uap: React.FC<{p: V; f: number; big?: number; n?: number}> = ({p, f, big = 1, n = 7}) => (<group position={p}>
-  {Array.from({length: n}, (_, i) => { const u = ((f * 0.016 + i / n) % 1);
-    return <Glow key={i} c="#eaf8ff" p={[Math.sin(f * 0.08 + i * 2.1) * 0.16 * big, u * 0.85 * big, 0.05 + u * 0.12]} s={(0.05 + u * 0.13) * big} />; })}
+  {Array.from({length: n}, (_, i) => { const u = ((f * 0.028 + i / n) % 1);
+    return <Glow key={i} c="#eaf8ff" p={[Math.sin(f * 0.13 + i * 2.1) * 0.18 * big, u * 0.85 * big, 0.05 + u * 0.16]} s={(0.04 + u * 0.1) * big} />; })}
 </group>);
 /** passing motorbike in the background, wheels spinning */
 const MotorLewat: React.FC<{f: number; z?: number; speed?: number; col?: string; y?: number}> = ({f, z = -1.7, speed = 0.045, col = RED, y = 0}) => {
   const x = -3.6 + ((f * speed) % 7.6);
-  const spin = f * 0.55;
+  const spin = f * 0.85;
   return <group position={[x, y, z]}>
     {[-0.34, 0.34].map((wx, i) => <group key={i} position={[wx, 0.24, 0]} rotation={[0, 0, -spin]}>
       <Tor c="#22242c" p={[0, 0, 0]} s={0.24} />
@@ -162,7 +165,7 @@ const MotorLewat: React.FC<{f: number; z?: number; speed?: number; col?: string;
 /** wall fan with spinning blades */
 const Kipas: React.FC<{p: V; f: number}> = ({p, f}) => (<group position={p}>
   <Tor c="#5a6472" p={[0, 0, 0]} s={0.34} />
-  <group rotation={[0, 0, f * 0.6]}>
+  <group rotation={[0, 0, f * 0.95]}>
     {[0, 1, 2].map((i) => { const a = i / 3 * Math.PI * 2;
       return <S key={i} c={ICE} p={[Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0.02]} s={[0.2, 0.1, 0.03]} r={[0, 0, a]} />; })}
   </group>
@@ -174,10 +177,10 @@ const Jam: React.FC<{p: V; f: number; s?: number; hour?: number}> = ({p, f, s = 
   <Tor c={MAG_D} p={[0, 0, 0.04]} s={0.3} />
   {Array.from({length: 12}, (_, i) => { const a = i / 12 * Math.PI * 2;
     return <B key={i} c="#24304a" p={[Math.sin(a) * 0.24, Math.cos(a) * 0.24, 0.05]} s={[0.03, 0.07, 0.02]} r={[0, 0, -a]} />; })}
-  <group rotation={[0, 0, -hour / 12 * Math.PI * 2 + Math.sin(f * 0.05) * 0.04]}>
+  <group rotation={[0, 0, -hour / 12 * Math.PI * 2 + Math.sin(f * 0.09) * 0.07]}>
     <B c="#24304a" p={[0, 0.1, 0.06]} s={[0.05, 0.2, 0.02]} />
   </group>
-  <group rotation={[0, 0, -f * 0.02]}>
+  <group rotation={[0, 0, -f * 0.055]}>
     <B c={RED} p={[0, 0.13, 0.07]} s={[0.03, 0.27, 0.02]} />
   </group>
   <Glow c={MAG} p={[0, 0, 0.08]} s={0.04} />
@@ -211,17 +214,17 @@ const Tree: React.FC<{p: V; s?: number; c?: string; fruit?: string}> = ({p, s = 
   {fruit && Array.from({length: 8}, (_, i) =>
     <Glow key={i} c={fruit} p={[(R(i + 3) - 0.5) * 1.1, 1.35 + R(i + 9) * 0.6, 0.42]} s={0.06} />)}
 </group>);
-const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = CY_D}) => (<group position={p} rotation={[0, 0, Math.sin(f * 0.07) * 0.09]}>
+const LampHang: React.FC<{p: V; f: number; c?: string}> = ({p, f, c = CY_D}) => (<group position={p} rotation={[0, 0, Math.sin(f * 0.12) * 0.16]}>
   <C c="#2e3138" p={[0, 0.42, 0]} s={[0.025, 0.85, 0.025]} />
   <Cone c={c} p={[0, 0, 0]} s={[0.36, 0.28, 0.36]} />
   <Glow c="#ffd98a" p={[0, -0.14, 0.03]} s={0.13 + 0.015 * Math.sin(f * 0.25)} />
 </group>);
 /** foreground ice lollies + leaves filling the bottom corners (no empty band) */
 const FgEs: React.FC<{f: number}> = ({f}) => (<group>
-  <group position={[-0.88, -0.18, 1.02]} rotation={[0, 0, 0.35 + Math.sin(f * 0.1) * 0.05]}>
+  <group position={[-0.88, -0.18 + Math.sin(f * 0.14) * 0.05, 1.02]} rotation={[0, 0, 0.35 + Math.sin(f * 0.16) * 0.1]}>
     <EsLilin p={[0, 0, 0]} c={MAG} s={1.5} /><EsLilin p={[0.34, -0.06, 0.1]} c={CY} s={1.25} r={[0, 0, -0.3]} />
   </group>
-  <group position={[0.9, -0.18, 1.02]} rotation={[0, 0, -0.35 + Math.cos(f * 0.09) * 0.05]}>
+  <group position={[0.9, -0.18 + Math.cos(f * 0.13) * 0.05, 1.02]} rotation={[0, 0, -0.35 + Math.cos(f * 0.15) * 0.1]}>
     <EsLilin p={[0, 0, 0]} c={YE} s={1.45} /><EsLilin p={[-0.34, -0.06, 0.1]} c={'#7ec83a'} s={1.2} r={[0, 0, 0.3]} />
   </group>
 </group>);
@@ -237,8 +240,8 @@ const Floor: React.FC<{id: string; draw: (g: G, w: number, h: number) => void}> 
  *  rainbow ice-lolly row, ES KELILING sign. lf = shot-local frame (wheel/bell sync). */
 const Gerobak: React.FC<{p: V; lf: number; f: number; s?: number; habis?: boolean; kotak?: number}> =
   ({p, lf, f, s = 1, habis, kotak = 0}) => {
-  const spin = lf * 0.34, bob = Math.abs(Math.sin(lf * 0.34)) * 0.035;
-  return <group position={[p[0], p[1] + bob, p[2]]} scale={[s, s, s]} rotation={[0, 0, Math.sin(lf * 0.34) * 0.02]}>
+  const spin = lf * 0.5, bob = Math.abs(Math.sin(lf * 0.5)) * 0.055;
+  return <group position={[p[0], p[1] + bob, p[2]]} scale={[s, s, s]} rotation={[0, 0, Math.sin(lf * 0.5) * 0.035]}>
     {/* body + ice box */}
     <B c={CY} p={[0, 0.72, 0]} s={[1.05, 0.62, 0.72]} />
     <B c={WH} p={[0, 0.98, 0]} s={[1.12, 0.12, 0.78]} />
@@ -257,18 +260,18 @@ const Gerobak: React.FC<{p: V; lf: number; f: number; s?: number; habis?: boolea
     {/* canopy poles + striped canopy fluttering */}
     {[[-0.48, 0.32], [0.48, 0.32], [-0.48, -0.32], [0.48, -0.32]].map(([x, z], i) =>
       <C key={i} c={WOOD_D} p={[x, 1.5, z]} s={[0.03, 1.0, 0.03]} />)}
-    <group position={[0, 2.02, 0]} rotation={[Math.sin(f * 0.13) * 0.045, 0, Math.sin(f * 0.1) * 0.03]}>
+    <group position={[0, 2.02, 0]} rotation={[Math.sin(f * 0.2) * 0.08, 0, Math.sin(f * 0.16) * 0.055]}>
       {Array.from({length: 6}, (_, i) => <B key={i} c={i % 2 ? WH : MAG}
         p={[-0.62 + i * 0.25, 0, 0]} s={[0.25, 0.07, 1.0]} r={[0.1, 0, 0]} />)}
       {Array.from({length: 6}, (_, i) => <Cone key={'t' + i} c={i % 2 ? MAG : YE}
-        p={[-0.62 + i * 0.25, -0.14, 0.5]} s={[0.11, 0.2, 0.03]} r={[Math.PI + Math.sin(f * 0.18 + i) * 0.3, 0, 0]} />)}
+        p={[-0.62 + i * 0.25, -0.14, 0.5]} s={[0.11, 0.2, 0.03]} r={[Math.PI + Math.sin(f * 0.28 + i) * 0.55, 0, Math.sin(f * 0.22 + i) * 0.3]} />)}
     </group>
     {/* rainbow ice-lolly row on top, swaying */}
     {Array.from({length: 6}, (_, i) => <EsLilin key={i}
-      p={[-0.42 + i * 0.17, 1.12 + Math.sin(f * 0.16 + i * 1.2) * 0.02, 0.22]}
-      c={ES_COLS[i % 8]} s={0.85} r={[0, 0, Math.sin(f * 0.14 + i) * 0.12]} />)}
+      p={[-0.42 + i * 0.17, 1.12 + Math.sin(f * 0.24 + i * 1.2) * 0.04, 0.22]}
+      c={ES_COLS[i % 8]} s={0.85} r={[0, 0, Math.sin(f * 0.22 + i) * 0.22]} />)}
     {/* swinging bell */}
-    <group position={[0.55, 1.78, 0.38]} rotation={[0, 0, Math.sin(lf * 0.5) * 0.55]}>
+    <group position={[0.55, 1.78, 0.38]} rotation={[0, 0, Math.sin(lf * 0.72) * 0.8]}>
       <C c="#5a3616" p={[0, -0.08, 0]} s={[0.02, 0.16, 0.02]} />
       <Cone c={YE} p={[0, -0.24, 0]} s={[0.11, 0.16, 0.11]} />
       <Glow c="#fff3c8" p={[0, -0.33, 0.03]} s={0.04} />
@@ -279,7 +282,7 @@ const Gerobak: React.FC<{p: V; lf: number; f: number; s?: number; habis?: boolea
       <B c={CY_D} p={[0, 0.22, 0]} s={[0.56, 0.07, 0.56]} />
       <Sign text="ES" p={[0, 0, 0.27]} w={0.3} h={0.22} bg={CY_D} />
     </group>)}
-    {habis && <group position={[0.1, 1.5, 0.45]} rotation={[0, 0, Math.sin(f * 0.12) * 0.1]}>
+    {habis && <group position={[0.1, 1.5, 0.45]} rotation={[0, 0, Math.sin(f * 0.2) * 0.18]}>
       <Sign text="HABIS" p={[0, 0, 0]} w={0.72} h={0.36} bg={RED} />
     </group>}
     <Uap p={[-0.38, 1.05, 0.3]} f={f} big={0.34} n={4} />
@@ -289,7 +292,7 @@ const Gerobak: React.FC<{p: V; lf: number; f: number; s?: number; habis?: boolea
  *  cold vapour, TITIPAN sticker. door = 0 closed .. 1 wide open. */
 const Freezer: React.FC<{p: V; f: number; s?: number; door?: number; isi?: boolean; stiker?: boolean; sign?: string; getar?: number}> =
   ({p, f, s = 1, door = 0.7, isi = true, stiker, sign, getar = 0}) => {
-  const shake = getar * Math.sin(f * 0.9) * 0.02;
+  const shake = getar * Math.sin(f * 1.25) * 0.038;
   return <group position={[p[0] + shake, p[1], p[2]]} scale={[s, s, s]} rotation={[0, 0, shake * 0.6]}>
     <B c={WH} p={[0, 1.05, 0]} s={[1.15, 2.1, 0.85]} />
     <B c={CY} p={[0, 2.14, 0]} s={[1.22, 0.1, 0.92]} />
@@ -299,8 +302,8 @@ const Freezer: React.FC<{p: V; f: number; s?: number; door?: number; isi?: boole
     {[0.55, 1.08, 1.6].map((y, row) => <group key={row}>
       <B c="#9ad4ea" p={[0, y, 0.42]} s={[0.98, 0.05, 0.34]} />
       {isi && Array.from({length: 5}, (_, i) => <EsLilin key={i}
-        p={[-0.36 + i * 0.18, y + 0.2 + Math.sin(f * 0.15 + i + row) * 0.012, 0.46]}
-        c={ES_COLS[(i + row * 3) % 8]} s={0.78} r={[0, 0, Math.sin(f * 0.12 + i) * 0.08]} />)}
+        p={[-0.36 + i * 0.18, y + 0.2 + Math.sin(f * 0.24 + i + row) * 0.028, 0.46]}
+        c={ES_COLS[(i + row * 3) % 8]} s={0.78} r={[0, 0, Math.sin(f * 0.2 + i) * 0.16]} />)}
       {isi && row === 1 && <Sign text="ES LILIN" p={[0, y + 0.42, 0.5]} w={0.62} h={0.2} bg={MAG_D} />}
     </group>)}
     <Glow c="#bff0fa" p={[0.38, 1.95, 0.48]} s={0.07 + 0.015 * Math.sin(f * 0.3)} />
@@ -310,12 +313,12 @@ const Freezer: React.FC<{p: V; f: number; s?: number; door?: number; isi?: boole
       <B c={CY} p={[0.58, 0.82, 0.09]} s={[0.9, 0.3, 0.03]} />
       <C c="#5a6472" p={[1.02, 0, 0.14]} s={[0.035, 0.7, 0.035]} />
       {sign && <Sign text={sign} p={[0.58, 0.32, 0.09]} w={0.92} h={0.4} bg={CY_D} />}
-      {stiker && <group position={[0.42, -0.42, 0.1]} rotation={[0, 0, -0.16 + Math.sin(f * 0.1) * 0.05]}>
+      {stiker && <group position={[0.42, -0.42, 0.1]} rotation={[0, 0, -0.16 + Math.sin(f * 0.18) * 0.12]}>
         <Sign text="TITIPAN" p={[0, 0, 0]} w={0.66} h={0.34} bg={YE} fg="#7a2f12" />
       </group>}
-      <Uap p={[0.58, -0.7, 0.16]} f={f + 9} big={0.48} n={4} />
+      <Uap p={[0.58, -0.7, 0.16]} f={f + 9} big={0.35} n={4} />
     </group>
-    {door > 0.15 && <Uap p={[0.1, 0.3, 0.62]} f={f} big={0.85} n={7} />}
+    {door > 0.15 && <><Uap p={[0.1, 0.3, 0.62]} f={f} big={0.75} n={8} /><Uap p={[-0.35, 0.75, 0.55]} f={f + 13} big={0.5} n={4} /></>}
   </group>;
 };
 /** big ice box carried overhead / into freezer */
@@ -351,7 +354,7 @@ const Kampung: React.FC<{f: number; kind?: 'day' | 'hot' | 'night' | 'dawn'; sig
     <Glow c="#ffb36b" p={[0, 2.68, 0.05]} s={0.18 + 0.03 * Math.sin(f * 0.35 + i * 2)} />
     <Glow c="#fff3c8" p={[0, 2.68, 0.1]} s={0.1} />
   </group>)}
-  <Daun f={f} n={8} />
+  <Daun f={f} n={13} />
 </group>);
 /** neighbour shop facade: red, dense window shelves, awning, sign */
 const TokoDepan: React.FC<{f: number; sign: string}> = ({f, sign}) => (<group>
@@ -374,7 +377,7 @@ const TokoDepan: React.FC<{f: number; sign: string}> = ({f, sign}) => (<group>
   </group>
   <Tex id="poster-toko" p={[-1.72, 2.15, -1.86]} s={[0.8, 0.95]} draw={posterTex('ES DINGIN', CY_D)} basic />
   <Umbul f={f} y={3.18} z={-1.35} n={11} />
-  <Daun f={f} n={7} />
+  <Daun f={f} n={11} />
 </group>);
 /** shop interior: dense shelves both sides, posters, fan, lamps, tiled floor */
 const TokoDalam: React.FC<{f: number; sign?: string; malam?: boolean}> = ({f, sign, malam}) => (<group>
@@ -416,26 +419,26 @@ const Pasar: React.FC<{f: number; sign: string}> = ({f, sign}) => (<group>
     <B c={i % 2 ? MAG : CY} p={[0, 1.52, 0.48]} s={[1.5, 0.42, 0.03]} r={[Math.sin(f * 0.15 + i) * 0.1, 0, 0]} />
   </group>)}
   <Umbul f={f} y={3.05} z={-1.6} />
-  <Daun f={f} n={8} />
+  <Daun f={f} n={13} />
 </group>);
 export const SetBefore: React.FC<P> = ({f}) => {
   const {name, t, lf, len} = shotAt(f);
   const ease = 1 - (1 - t) * (1 - t);
   const run = (x0: number, x1: number) => x0 + (x1 - x0) * ease;
-  const liftU = (lf % 54) / 54;
+  const liftU = (lf % 38) / 38;
   const lift = Math.max(0, Math.min(1, (liftU - 0.2) / 0.34)) * (1 - Math.max(0, Math.min(1, (liftU - 0.84) / 0.14)));
   switch (name) {
     case 'doronghook': {
-      const cx = run(-1.25, 0.3);
+      const cx = run(-1.55, 0.55);
       return <group>
         <Kampung f={f} />
-        <MotorLewat f={f} z={-1.72} speed={0.05} col={CY_D} />
+        <MotorLewat f={f} z={-1.72} speed={0.007} col={CY_D} />
         <Gerobak p={[cx + 0.62, 0, -0.7]} lf={lf} f={f} s={0.78} />
         <FgEs f={f} />
       </group>; }
     case 'habisjam': {
       // ECU: HABIS board swinging + clock hands turning to 9, houses parallax past.
-      const par = -((f * 0.03) % 1.5);
+      const par = -((f * 0.058) % 1.55);
       return <group>
         <Sky kind="day" f={f} />
         <Floor id="floor-aspal" draw={asphaltPaint('#7a7f8a', '#5a5f6a')} />
@@ -446,13 +449,13 @@ export const SetBefore: React.FC<P> = ({f}) => {
         </group>)}
         <Umbul f={f} y={3.05} z={-1.6} />
         <Gerobak p={[-0.1, -0.34, -0.72]} lf={lf + 30} f={f} s={1.18} />
-        <group position={[0.0, 1.55, -0.2]} rotation={[0, 0, Math.sin(f * 0.14) * 0.13]}>
+        <group position={[0.0, 1.55, -0.2]} rotation={[0, 0, Math.sin(f * 0.22) * 0.22]}>
           <C c={WOOD_D} p={[-0.42, 0.34, 0]} s={[0.018, 0.34, 0.018]} r={[0, 0, 0.25]} />
           <C c={WOOD_D} p={[0.42, 0.34, 0]} s={[0.018, 0.34, 0.018]} r={[0, 0, -0.25]} />
           <Sign text="HABIS" p={[0, 0, 0]} w={0.92} h={0.46} bg={RED} />
         </group>
-        <Jam p={[-0.66, 1.72, -0.32]} f={f} s={1.05} hour={9} />
-        <Daun f={f} n={7} />
+        <Jam p={[-0.5, 1.74, -0.32]} f={f} s={0.95} hour={9} />
+        <Daun f={f} n={11} />
         <FgEs f={f} />
       </group>; }
     case 'kotakkosong':
@@ -461,19 +464,20 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Freezer p={[0.92, 0, -1.3]} f={f} s={0.82} door={0.55} sign="FREEZER" />
         <Gerobak p={[-1.35, 0, -0.55]} lf={0} f={f} s={0.9} />
         <KotakEs p={[-0.4, 0.55 + lift * 1.2, -0.22]} s={0.88} kosong r={[0, 0, (1 - lift) * 0.1]} />
-        <MotorLewat f={f + 40} z={-1.68} speed={0.042} col={PUR} />
+        <MotorLewat f={f + 40} z={-1.68} speed={0.065} col={PUR} />
         <FgEs f={f} />
       </group>;
     case 'freezerbesar': {
-      const door = 0.25 + ease * 0.75;
+      const door = 0.08 + ease * 1.0;
       return <group>
-        <TokoDepan f={f} sign="FREEZER RAKSASA" />
-        <Freezer p={[0.48, 0, -0.8]} f={f} s={1.0} door={door} sign="FREEZER" stiker={false} />
+        <TokoDepan f={f} sign="TOKO TETANGGA" />
+        <Sign text="FREEZER|RAKSASA" p={[-0.92, 2.18, -1.25]} w={1.05} h={0.62} bg={CY_D} />
+        <Freezer p={[0.42, 0, -0.8]} f={f} s={1.0} door={door} sign="FREEZER" stiker={false} />
         <Gerobak p={[-1.85, 0, -0.7]} lf={0} f={f} s={0.72} />
         <FgEs f={f} />
       </group>; }
     case 'terikkejar': {
-      const cx = run(-1.3, 0.3);
+      const cx = run(-1.6, 0.55);
       return <group>
         <Sky kind="hot" f={f} /><Birds f={f} />
         <Floor id="floor-aspal" draw={asphaltPaint('#8a8f9a', '#6a6f7a')} />
@@ -492,12 +496,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Tree p={[-2.6, 0, -1.0]} s={1.1} fruit={YE} /><Tree p={[2.75, 0, -0.95]} s={1.0} />
         <Umbul f={f} y={3.0} z={-1.45} />
         <Gerobak p={[cx + 0.62, 0, -0.7]} lf={lf} f={f} s={0.78} />
-        <Daun f={f} n={10} cols={[YE, '#ffffff', MAG, GREEN]} />
+        <Daun f={f} n={15} cols={[YE, '#ffffff', MAG, GREEN]} />
         <FgEs f={f} />
       </group>; }
     case 'labelharga': {
       // ECU: rainbow row, big 2RB label, kid hand takes one lolly up and out.
-      const take = Math.max(0, Math.min(1, (t - 0.35) / 0.45));
+      const take = Math.max(0, Math.min(1, (t - 0.12) / 0.55));
       return <group>
         <Sky kind="hot" f={f} />
         <Floor id="floor-aspal" draw={asphaltPaint('#8a8f9a', '#6a6f7a')} />
@@ -508,28 +512,28 @@ export const SetBefore: React.FC<P> = ({f}) => {
           {Array.from({length: 7}, (_, i) => {
             const taken = i === 4;
             return <EsLilin key={i}
-              p={[-0.78 + i * 0.26 + (taken ? take * 0.55 : 0),
-                 0.42 + Math.sin(f * 0.16 + i * 1.2) * 0.025 + (taken ? take * 0.95 : 0), 0.12]}
-              c={ES_COLS[i % 8]} s={1.55} r={[0, 0, Math.sin(f * 0.14 + i) * 0.1 + (taken ? take * 0.5 : 0)]} />;
+              p={[-0.78 + i * 0.26 + (taken ? take * 0.85 : 0),
+                 0.42 + Math.sin(f * 0.25 + i * 1.2) * 0.05 + (taken ? take * 1.25 : 0), 0.12]}
+              c={ES_COLS[i % 8]} s={1.55} r={[0, 0, Math.sin(f * 0.22 + i) * 0.2 + (taken ? take * 0.7 : 0)]} />;
           })}
           {/* kid hand grabbing the taken lolly */}
-          <group position={[0.26 + take * 0.55, 0.32 + take * 0.95, 0.3]}>
+          <group position={[0.26 + take * 0.85, 0.32 + take * 1.25, 0.3]}>
             <S c="#f8e6d6" p={[0, 0, 0]} s={[0.14, 0.12, 0.12]} />
             <C c="#f8e6d6" p={[0.3, -0.22, 0]} s={[0.07, 0.62, 0.07]} r={[0, 0, 0.8]} />
             <C c={YE} p={[0.52, -0.4, 0]} s={[0.1, 0.3, 0.1]} r={[0, 0, 0.8]} />
           </group>
           {/* coin jumping */}
-          <group position={[-0.62, 0.55 + Math.abs(Math.sin(f * 0.22)) * 0.3, 0.34]} rotation={[f * 0.3, 0, 0]}>
-            <C c={YE} p={[0, 0, 0]} s={[0.13, 0.035, 0.13]} r={[Math.PI / 2, 0, 0]} />
+          <group position={[-0.62 + Math.sin(f * 0.18) * 0.12, 0.55 + Math.abs(Math.sin(f * 0.34)) * 0.45, 0.34]} rotation={[f * 0.5, 0, 0]}>
+            <C c={YE} p={[0, 0, 0]} s={[0.17, 0.04, 0.17]} r={[Math.PI / 2, 0, 0]} />
           </group>
         </group>
-        <Sign text="ES LILIN|2RB" p={[-0.55, 1.95, -0.5]} w={1.05} h={0.62} bg={MAG_D} />
-        <Uap p={[0.62, 1.05, -0.3]} f={f} big={0.5} n={5} />
-        <Daun f={f} n={6} />
+        <Sign text="ES LILIN|2RB" p={[-0.34, 2.02, -0.5]} w={0.9} h={0.55} bg={MAG_D} />
+        <Uap p={[0.72, 1.0, -0.3]} f={f} big={0.5} n={5} />
+        <Daun f={f} n={10} />
         <FgEs f={f} />
       </group>; }
     case 'kelilingpasar': {
-      const cx = run(-1.3, 0.3);
+      const cx = run(-1.6, 0.55);
       return <group>
         <Pasar f={f} sign="PASAR PAGI" />
         <Gerobak p={[cx + 0.62, 0, -0.7]} lf={lf} f={f} s={0.78} />
@@ -539,30 +543,30 @@ export const SetBefore: React.FC<P> = ({f}) => {
       return <group>
         <Pasar f={f} sign="ANTRE DI SINI" />
         <Gerobak p={[-1.45, 0, -0.5]} lf={lf} f={f} s={0.95} />
-        <EsLilin p={[-0.12, 1.14 + Math.sin(f * 0.18) * 0.05, 0.05]} c={MAG} s={0.92} r={[0, 0, -0.5 + Math.sin(f * 0.15) * 0.12]} />
-        <MotorLewat f={f + 90} z={-1.75} speed={0.04} col={MAG_D} />
+        <EsLilin p={[-0.12 + Math.sin(f * 0.2) * 0.08, 1.14 + Math.sin(f * 0.28) * 0.09, 0.05]} c={MAG} s={1.05} r={[0, 0, -0.5 + Math.sin(f * 0.24) * 0.25]} />
+        <MotorLewat f={f + 90} z={-1.75} speed={0.006} col={MAG_D} />
         <FgEs f={f} />
       </group>;
     case 'bukafreezer': {
-      const door = 0.2 + ease * 0.85;
+      const door = 0.05 + ease * 1.05;
       return <group>
         <TokoDalam f={f} sign="TOKO TETANGGA" />
         <Freezer p={[0.4, 0, -0.9]} f={f} s={0.95} door={door} sign="FREEZER" />
         <FgEs f={f} />
       </group>; }
     case 'pembelpergi': {
-      const cx = run(-0.9, 0.75);
+      const cx = run(-1.25, 1.05);
       return <group>
         <TokoDepan f={f} sign="TOKO TETANGGA" />
         <Gerobak p={[1.55, 0, -0.85]} lf={lf} f={f} s={0.85} />
-        <EsLilin p={[cx + 0.44, 1.12 + Math.abs(Math.sin(lf * 0.34)) * 0.08, 0.02]} c={CY} s={0.72} r={[0, 0, -0.4]} />
-        <MotorLewat f={f + 20} z={-1.7} speed={0.048} col={GREEN_D} />
+        <EsLilin p={[cx + 0.44, 1.12 + Math.abs(Math.sin(lf * 0.5)) * 0.13, 0.02]} c={CY} s={0.85} r={[0, 0, -0.4 + Math.sin(lf * 0.4) * 0.2]} />
+        <MotorLewat f={f + 20} z={-1.7} speed={0.074} col={GREEN_D} />
         <FgEs f={f} />
       </group>; }
     case 'bantingpintu': {
       // door slams shut mid-shot then rattles
-      const slam = t < 0.42 ? 0.95 - (t / 0.42) * 0.9 : 0.05;
-      const getar = t >= 0.42 && t < 0.75 ? 1 : 0.25;
+      const slam = t < 0.3 ? 1.0 - (t / 0.3) * 0.97 : 0.03 + Math.abs(Math.sin((t - 0.3) * 22)) * 0.09 * Math.max(0, 1 - (t - 0.3) * 1.6);
+      const getar = t >= 0.3 && t < 0.8 ? 1 : 0.35;
       return <group>
         <TokoDalam f={f} sign="FREEZER" />
         <Freezer p={[0.46, 0, -0.85]} f={f} s={1.02} door={slam} sign="FREEZER" getar={getar} />
@@ -574,19 +578,19 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <TokoDepan f={f} sign="TOKO TETANGGA" />
         <Freezer p={[1.25, 0, -1.3]} f={f} s={0.9} door={0.12} sign="FREEZER" />
         {/* bouncing question-mark board */}
-        <group position={[0.4, 1.82 + Math.abs(Math.sin(f * 0.18)) * 0.16, -0.5]} rotation={[0, 0, Math.sin(f * 0.14) * 0.18]}>
+        <group position={[0.4 + Math.sin(f * 0.16) * 0.1, 1.82 + Math.abs(Math.sin(f * 0.3)) * 0.3, -0.5]} rotation={[0, 0, Math.sin(f * 0.24) * 0.32]}>
           <Sign text="?" p={[0, 0, 0]} w={0.44} h={0.56} bg={PUR} />
         </group>
         <FgEs f={f} />
       </group>;
     case 'nahmalam': {
-      const cx = run(-1.25, -0.36);
-      const catX = 2.6 - ((f * 0.05) % 5.6);
+      const cx = run(-1.6, -0.22);
+      const catX = 2.6 - ((f * 0.085) % 5.6);
       return <group>
         <Kampung f={f} kind="night" sign="TITIP ES" />
         <Gerobak p={[cx + 0.62, 0, -0.7]} lf={lf} f={f} s={0.78} kotak={4} />
         {/* running cat */}
-        <group position={[catX, 0.16 + Math.abs(Math.sin(f * 0.5)) * 0.07, 0.42]}>
+        <group position={[catX, 0.16 + Math.abs(Math.sin(f * 0.75)) * 0.11, 0.42]}>
           <S c="#3a3f58" p={[0, 0, 0]} s={[0.24, 0.13, 0.12]} />
           <S c="#3a3f58" p={[-0.26, 0.08, 0]} s={[0.11, 0.11, 0.11]} />
           <Cone c="#3a3f58" p={[-0.3, 0.2, 0.05]} s={[0.05, 0.11, 0.05]} />
@@ -600,12 +604,12 @@ export const SetBefore: React.FC<P> = ({f}) => {
       return <group>
         <TokoDalam f={f} sign="FREEZER" malam />
         <Freezer p={[0.52, 0, -0.9]} f={f} s={1.02} door={0.62} sign="FREEZER" stiker />
-        <KotakEs p={[-0.55 + ease * 0.55, 0.42 + lift * 0.92, -0.3]} s={0.92} />
+        <KotakEs p={[-0.8 + ease * 0.85, 0.42 + lift * 1.05, -0.3]} s={0.95} r={[0, 0, Math.sin(f * 0.2) * 0.05]} />
         {/* sleeping neighbour on a sofa */}
         <group position={[1.72, 0, -1.15]}>
           <B c={PUR} p={[0, 0.42, 0]} s={[1.15, 0.5, 0.62]} />
           <B c="#5e2a86" p={[0, 0.82, -0.22]} s={[1.15, 0.55, 0.2]} />
-          <Sign text="Z z z" p={[-0.15, 1.55 + Math.sin(f * 0.08) * 0.06, 0.1]} w={0.55} h={0.32} bg={PUR} />
+          <Sign text="Z z z" p={[-0.15 + Math.sin(f * 0.14) * 0.08, 1.55 + Math.sin(f * 0.16) * 0.13, 0.1]} w={0.55} h={0.32} bg={PUR} />
         </group>
         <FgEs f={f} />
       </group>;
@@ -613,7 +617,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
       return <group>
         <TokoDalam f={f} sign="FREEZER" malam />
         <Freezer p={[0.52, 0, -0.9]} f={f} s={1.02} door={0.62} sign="FREEZER" stiker />
-        <KotakEs p={[-0.1 - ease * 0.3, 1.32 - ease * 0.08 + lift * 0.18, -0.3]} s={0.92} />
+        <KotakEs p={[0.05 - ease * 1.05, 1.35 - ease * 0.1 + lift * 0.22 + Math.abs(Math.sin(lf * 0.5)) * 0.05, -0.3]} s={0.95} r={[0, 0, Math.sin(f * 0.2) * 0.06]} />
         {/* dawn window with birds */}
         <group position={[-1.55, 1.85, -1.86]}>
           <B c={WOOD_D} p={[0, 0, -0.02]} s={[1.05, 1.2, 0.07]} />
@@ -625,21 +629,26 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <FgEs f={f} />
       </group>;
     case 'kabursubuh': {
-      const cx = run(-1.3, 0.35);
+      const cx = run(-1.6, 0.6);
       return <group>
         <Kampung f={f} kind="dawn" />
         <Gerobak p={[cx + 0.62, 0, -0.7]} lf={lf} f={f} s={0.78} kotak={2} />
-        <MotorLewat f={f + 130} z={-1.7} speed={0.038} col={CY_D} />
+        <MotorLewat f={f + 130} z={-1.7} speed={0.058} col={CY_D} />
         <FgEs f={f} />
       </group>; }
     case 'isidia': {
       // ECU: freezer shelves packed with his labelled ice, one taken out, vapour rolling.
-      const take = Math.max(0, Math.min(1, (t - 0.4) / 0.45));
+      const take = Math.max(0, Math.min(1, (t - 0.14) / 0.55));
       return <group>
         <TokoDalam f={f} sign="ES DIA SEMUA" malam />
-        <Freezer p={[0, -0.32, -0.85]} f={f} s={1.55} door={1.0} sign="ES DIA SEMUA" />
-        <EsLilin p={[0.45 + take * 0.7, 1.35 + take * 0.85, -0.05]} c={MAG} s={1.5} r={[0, 0, take * 0.45]} />
-        <Uap p={[-0.45, 0.4, -0.15]} f={f} big={0.75} n={6} />
+        <Freezer p={[0, -0.32, -0.85]} f={f} s={1.55} door={0.92 + Math.sin(f * 0.1) * 0.1} sign="ES DIA SEMUA" />
+        <EsLilin p={[0.45 + take * 0.95, 1.35 + take * 1.05, -0.05]} c={MAG} s={1.6} r={[0, 0, take * 0.65]} />
+        <group position={[0.5 + take * 0.95, 1.08 + take * 1.05, 0.12]}>
+          <S c="#f8e6d6" p={[0, 0, 0]} s={[0.15, 0.13, 0.13]} />
+          <C c="#f8e6d6" p={[0.32, -0.24, 0]} s={[0.075, 0.66, 0.075]} r={[0, 0, 0.8]} />
+          <C c={MAG} p={[0.56, -0.43, 0]} s={[0.11, 0.32, 0.11]} r={[0, 0, 0.8]} />
+        </group>
+        <Uap p={[-0.55, 0.35, -0.2]} f={f} big={0.6} n={6} />
         <FgEs f={f} />
       </group>; }
     case 'gratiscicip':
@@ -647,44 +656,45 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <TokoDepan f={f} sign="GRATIS SATU" />
         <Freezer p={[1.3, 0, -1.3]} f={f} s={0.9} door={0.3} sign="FREEZER" />
         <Gerobak p={[-1.7, 0, -0.75]} lf={0} f={f} s={0.8} />
-        <EsLilin p={[-0.3, 1.42 + Math.sin(f * 0.16) * 0.04, 0.05]} c={MAG} s={1.2} r={[0, 0, 0.45]} />
-        <MotorLewat f={f + 60} z={-1.7} speed={0.044} col={RED} />
+        <EsLilin p={[-0.3 + Math.sin(f * 0.2) * 0.07, 1.42 + Math.sin(f * 0.27) * 0.1, 0.05]} c={MAG} s={1.35} r={[0, 0, 0.45 + Math.sin(f * 0.23) * 0.22]} />
+        <MotorLewat f={f + 60} z={-1.7} speed={0.068} col={RED} />
         <FgEs f={f} />
       </group>;
     case 'kosongmelompong': {
-      const door = 0.15 + ease * 0.9;
+      const door = 0.05 + ease * 1.05;
       return <group>
-        <TokoDalam f={f} sign="KOSONG!" />
-        <Freezer p={[0.48, 0, -0.88]} f={f} s={1.04} door={door} isi={false} sign="FREEZER" stiker getar={t > 0.6 ? 0.7 : 0} />
+        <TokoDalam f={f} sign="TOKO TETANGGA" />
+        <Sign text="KOSONG!" p={[-0.98, 2.2, -1.25]} w={1.0} h={0.42} bg={RED} />
+        <Freezer p={[0.48, 0, -0.88]} f={f} s={1.04} door={door} isi={false} sign="FREEZER" stiker getar={t > 0.45 ? 1 : 0.2} />
         <FgEs f={f} />
       </group>; }
     case 'stikertinggal':
       // ECU: TITIPAN sticker swinging half-peeled on the empty freezer.
       return <group>
         <TokoDalam f={f} />
-        <Freezer p={[0.38, -0.3, -0.95]} f={f} s={1.42} door={0.55} isi={false} sign="FREEZER" />
-        <group position={[-0.52, 1.24, 0.42]} rotation={[Math.sin(f * 0.13) * 0.18, -0.12, -0.18 + Math.sin(f * 0.11) * 0.1]}>
-          <Sign text="TITIPAN" p={[0, 0, 0]} w={1.0} h={0.52} bg={YE} fg="#7a2f12" />
+        <Freezer p={[0.58, -0.3, -0.95]} f={f} s={1.42} door={0.7 + ease * 0.25} isi={false} sign="FREEZER" getar={0.4} />
+        <group position={[0.35 + Math.sin(f * 0.17) * 0.04, 1.42 + Math.sin(f * 0.21) * 0.05, 0.05]} rotation={[Math.sin(f * 0.24) * 0.34, -0.12 + Math.sin(f * 0.15) * 0.18, -0.18 + Math.sin(f * 0.2) * 0.22]}>
+          <Sign text="TITIPAN" p={[0, 0, 0]} w={0.88} h={0.46} bg={YE} fg="#7a2f12" />
           <B c="#e8d8a8" p={[0.42, -0.3, -0.02]} s={[0.3, 0.24, 0.02]} r={[0.5, 0, 0.4]} />
         </group>
-        <Uap p={[0.5, 0.55, -0.2]} f={f} big={0.9} n={6} />
+        <Uap p={[0.68, 0.45, -0.2]} f={f} big={0.65} n={6} />
         <FgEs f={f} />
       </group>;
     case 'antrehabis':
       return <group>
         <Kampung f={f} sign="ES KELILING" />
         <Gerobak p={[-1.5, 0, -0.55]} lf={lf} f={f} s={0.95} />
-        <MotorLewat f={f + 170} z={-1.72} speed={0.046} col={MAG_D} />
+        <MotorLewat f={f + 170} z={-1.72} speed={0.071} col={MAG_D} />
         <FgEs f={f} />
       </group>;
     case 'papanhabis':
       return <group>
         <Kampung f={f} />
         <Gerobak p={[-1.35, 0, -0.6]} lf={0} f={f} s={1.0} />
-        <group position={[-0.05, 1.35 + lift * 0.55, -0.15]} rotation={[0, 0, Math.sin(f * 0.13) * 0.12]}>
+        <group position={[-0.05 + Math.sin(f * 0.16) * 0.07, 1.3 + lift * 0.7, -0.15]} rotation={[0, 0, Math.sin(f * 0.22) * 0.2]}>
           <Sign text="HABIS" p={[0, 0, 0]} w={0.95} h={0.48} bg={RED} />
         </group>
-        <MotorLewat f={f + 210} z={-1.7} speed={0.04} col={PUR} />
+        <MotorLewat f={f + 210} z={-1.7} speed={0.006} col={PUR} />
         <FgEs f={f} />
       </group>;
     default:

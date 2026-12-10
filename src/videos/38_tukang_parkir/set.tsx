@@ -15,7 +15,7 @@ type P = {d: null; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3
 type V = [number, number, number];
 type G = CanvasRenderingContext2D;
 const OR = '#f2761b', OR_D = '#c6530d', PINK = '#ff2e88', CYAN = '#22d3ee', YE = '#ffc61a',
-  NAVY = '#1b1440', PURP = '#3a2a6e', CREAM = '#fdf3d8', WOOD = '#8a5a2e', WOOD_D = '#5a3616';
+  NAVY = '#32266e', PURP = '#5a44b0', CREAM = '#fdf3d8', WOOD = '#8a5a2e', WOOD_D = '#5a3616';
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 24);
 const sph = new THREE.SphereGeometry(1, 20, 14);
@@ -46,16 +46,16 @@ const Tex: React.FC<{id: string; p: V; s: [number, number]; r?: V; draw: (g: G, 
 };
 // ---------- canvas painters ----------
 const skyNight = (g: G, w: number, h: number) => {
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#120e33'); gr.addColorStop(0.55, '#3a2a6e'); gr.addColorStop(0.85, '#7a2a6e'); gr.addColorStop(1, '#c6530d');
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a2070'); gr.addColorStop(0.55, '#5a44b0'); gr.addColorStop(0.85, '#b03a8e'); gr.addColorStop(1, '#e8761e');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   g.fillStyle = '#fff3c8'; g.beginPath(); g.arc(w * 0.84, h * 0.2, h * 0.07, 0, 7); g.fill();
-  g.fillStyle = '#3a2a6e'; g.beginPath(); g.arc(w * 0.865, h * 0.18, h * 0.06, 0, 7); g.fill();
+  g.fillStyle = '#5a44b0'; g.beginPath(); g.arc(w * 0.865, h * 0.18, h * 0.06, 0, 7); g.fill();
   g.fillStyle = '#ffffff';
   for (let i = 0; i < 90; i++) g.fillRect(R(i + 11) * w, R(i + 31) * h * 0.55, 3, 3);
 };
 const asphalt = (g: G, w: number, h: number) => {
-  g.fillStyle = '#2e2a3e'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 420; i++) { g.fillStyle = i % 2 ? '#3a3550' : '#241f33'; g.globalAlpha = 0.25 + R(i) * 0.4;
+  g.fillStyle = '#544e78'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 420; i++) { g.fillStyle = i % 2 ? '#665e8e' : '#453e66'; g.globalAlpha = 0.25 + R(i) * 0.4;
     g.beginPath(); g.ellipse(R(i + 3) * w, R(i + 7) * h, 8 + R(i) * 42, 5 + R(i + 2) * 16, R(i) * 3, 0, 7); g.fill(); }
   g.globalAlpha = 1;
 };
@@ -87,15 +87,15 @@ const Floor: React.FC<{id?: string; draw?: (g: G, w: number, h: number) => void}
   <Tex id={id} p={[0, 0.01, 1.1]} s={[11, 8]} r={[-Math.PI / 2, 0, 0]} draw={draw} />;
 /** rotating ferris wheel with lit cabins — big background motion */
 const Ferris: React.FC<{p: V; f: number; s?: number}> = ({p, f, s = 1}) => {
-  const a = f * 0.012;
+  const a = f * 0.032;
   return <group position={p} scale={[s, s, s]}>
-    <B c="#241a4a" p={[-0.55, -0.9, 0]} s={[0.09, 1.9, 0.09]} r={[0, 0, 0.3]} />
-    <B c="#241a4a" p={[0.55, -0.9, 0]} s={[0.09, 1.9, 0.09]} r={[0, 0, -0.3]} />
+    <B c="#3a2c7a" p={[-0.55, -0.9, 0]} s={[0.09, 1.9, 0.09]} r={[0, 0, 0.3]} />
+    <B c="#3a2c7a" p={[0.55, -0.9, 0]} s={[0.09, 1.9, 0.09]} r={[0, 0, -0.3]} />
     <group rotation={[0, 0, a]}>
       <Tor c={CYAN} p={[0, 0, 0]} s={1.05} />
       {Array.from({length: 8}, (_, i) => { const t = i / 8 * Math.PI * 2;
         return <group key={i}>
-          <B c="#4a3a8a" p={[Math.cos(t) * 0.52, Math.sin(t) * 0.52, 0]} s={[1.05, 0.045, 0.045]} r={[0, 0, t]} />
+          <B c="#7a62c8" p={[Math.cos(t) * 0.52, Math.sin(t) * 0.52, 0]} s={[1.05, 0.045, 0.045]} r={[0, 0, t]} />
           <group position={[Math.cos(t) * 1.05, Math.sin(t) * 1.05, 0.06]} rotation={[0, 0, -a]}>
             <B c={[PINK, YE, CYAN, OR][i % 4]} p={[0, -0.13, 0]} s={[0.3, 0.26, 0.2]} />
             <Glow c="#fff3c8" p={[0, -0.1, 0.12]} s={0.055} />
@@ -109,13 +109,13 @@ const Ferris: React.FC<{p: V; f: number; s?: number}> = ({p, f, s = 1}) => {
 const Flags: React.FC<{f: number; y?: number; z?: number}> = ({f, y = 3.05, z = -1.5}) => (<group>
   {Array.from({length: 13}, (_, i) => <Cone key={i} c={[PINK, YE, CYAN, OR, '#3f9a8c'][i % 5]}
     p={[-2.6 + i * 0.44, y - Math.sin(i / 12 * Math.PI) * 0.32, z]} s={[0.17, 0.32, 0.03]}
-    r={[Math.PI, 0, Math.sin(f * 0.14 + i * 0.9) * 0.28]} />)}
+    r={[Math.PI, 0, Math.sin(f * 0.22 + i * 0.9) * 0.48]} />)}
 </group>);
 /** string lights with flicker */
 const Bulbs: React.FC<{f: number; y?: number; z?: number}> = ({f, y = 2.72, z = -1.7}) => (<group>
   {Array.from({length: 15}, (_, i) =>
     <Glow key={i} c={[YE, PINK, CYAN][i % 3]} p={[-2.8 + i * 0.4, y - Math.sin(i / 14 * Math.PI) * 0.26, z]}
-      s={0.045 + 0.02 * Math.abs(Math.sin(f * 0.12 + i * 1.3))} />)}
+      s={0.055 + 0.035 * Math.abs(Math.sin(f * 0.2 + i * 1.3))} />)}
 </group>);
 const ConeProp: React.FC<{p: V; s?: number}> = ({p, s = 1}) => (<group position={p} scale={[s, s, s]}>
   <Cone c={OR} p={[0, 0.3, 0]} s={[0.24, 0.6, 0.24]} />
@@ -150,37 +150,37 @@ const Plate: React.FC<{p: V; text: string; s?: number; r?: V}> = ({p, text, s = 
   <Glow c={YE} p={[-0.66, 0.22, 0.03]} s={0.035} /><Glow c={YE} p={[0.66, 0.22, 0.03]} s={0.035} />
 </group>);
 const Coins: React.FC<{f: number; cx?: number}> = ({f, cx = 0}) => (<group>
-  {Array.from({length: 9}, (_, i) => { const u = (f * 0.02 + i / 9) % 1;
+  {Array.from({length: 9}, (_, i) => { const u = (f * 0.034 + i / 9) % 1;
     return <C key={i} c={YE} p={[cx - 0.7 + (i % 5) * 0.35, 0.15 + Math.abs(Math.sin(u * Math.PI)) * 0.75, 0.25 + (i % 3) * 0.18]}
-      s={[0.09, 0.025, 0.09]} r={[f * 0.12 + i, 0, 0.6]} />; })}
+      s={[0.09, 0.025, 0.09]} r={[f * 0.2 + i, 0, 0.6]} />; })}
 </group>);
 const Sparkles: React.FC<{f: number; c?: V; n?: number}> = ({f, c = [0, 1.4, -0.3], n = 10}) => (<group>
-  {Array.from({length: n}, (_, i) => { const a = f * 0.05 + i * 2.4;
+  {Array.from({length: n}, (_, i) => { const a = f * 0.09 + i * 2.4;
     return <Glow key={i} c={[YE, PINK, CYAN][i % 3]}
-      p={[c[0] + Math.cos(a) * (0.55 + R(i) * 0.5), c[1] + Math.sin(f * 0.09 + i * 2.1) * 0.45, c[2] + Math.sin(a) * 0.25]}
-      s={0.026 + 0.016 * Math.abs(Math.sin(f * 0.2 + i))} />; })}
+      p={[c[0] + Math.cos(a) * (0.65 + R(i) * 0.6), c[1] + Math.sin(f * 0.15 + i * 2.1) * 0.55, c[2] + Math.sin(a) * 0.3]}
+      s={0.034 + 0.024 * Math.abs(Math.sin(f * 0.32 + i))} />; })}
 </group>);
 /** flying tickets / papers swirling */
 const FlyingPapers: React.FC<{f: number; n?: number; cols?: string[]}> = ({f, n = 10, cols = [CREAM, YE, '#ffd9e8']}) => (<group>
-  {Array.from({length: n}, (_, i) => { const u = (f * 0.008 + i / n) % 1;
+  {Array.from({length: n}, (_, i) => { const u = (f * 0.017 + i / n) % 1;
     return <B key={i} c={cols[i % cols.length]}
-      p={[-2.2 + ((i * 0.53 + f * 0.02) % 4.4), 0.35 + u * 2.0, -1.25 + (i % 4) * 0.22]}
-      s={[0.26, 0.34, 0.02]} r={[f * 0.06 + i, f * 0.04, i]} />; })}
+      p={[-2.2 + ((i * 0.53 + f * 0.05) % 4.4), 0.3 + u * 2.2, -1.25 + (i % 4) * 0.22]}
+      s={[0.26, 0.34, 0.02]} r={[f * 0.11 + i, f * 0.08, i]} />; })}
 </group>);
 const Steam: React.FC<{p: V; f: number; big?: number}> = ({p, f, big = 1}) => (<group position={p}>
-  {Array.from({length: 6}, (_, i) => { const u = ((f * 0.014 + i / 6) % 1);
+  {Array.from({length: 6}, (_, i) => { const u = ((f * 0.026 + i / 6) % 1);
     return <Glow key={i} c="#ffffff" p={[Math.sin(f * 0.07 + i * 2.1) * 0.1 * big, u * 0.6 * big, 0.03]} s={(0.035 + u * 0.09) * big} />; })}
 </group>);
 const LampPost: React.FC<{p: V; f: number; col?: string}> = ({p, f, col = YE}) => (<group position={p}>
   <C c="#241a4a" p={[0, 1.3, 0]} s={[0.05, 2.6, 0.05]} />
-  <Glow c={col} p={[0, 2.68, 0.05]} s={0.16 + 0.03 * Math.sin(f * 0.18)} />
+  <Glow c={col} p={[0, 2.68, 0.05]} s={0.19 + 0.05 * Math.sin(f * 0.26)} />
   <Glow c="#fff3c8" p={[0, 2.68, 0.1]} s={0.09} />
 </group>);
 /** market stall row */
 const Stalls: React.FC<{f: number; sign: string; signBg?: string}> = ({f, sign, signBg = PINK}) => (<group>
   <Sky /><Floor />
-  <Tex id="wall-lapak" p={[0, 1.7, -2.5]} s={[8.4, 3.4]} draw={wallPaint('#2a1e52', PINK, '#1b1440')} />
-  <Sign text={sign} p={[0.05, 1.9, -2.05]} w={1.1} h={0.4} bg={signBg} />
+  <Tex id="wall-lapak" p={[0, 1.7, -2.5]} s={[8.4, 3.4]} draw={wallPaint('#4a3690', PINK, '#32266e')} />
+  <Sign text={sign} p={[0, 1.82, -2.05]} w={0.94} h={0.36} bg={signBg} />
   {[-1.45, 0, 1.45].map((x, i) => <group key={i} position={[x, 0, -1.5]}>
     <B c={WOOD} p={[0, 0.52, 0]} s={[1.55, 0.1, 0.85]} />
     {[[-0.68, -0.32], [0.68, -0.32], [-0.68, 0.32], [0.68, 0.32]].map(([lx, lz], k) => <B key={k} c={WOOD_D} p={[lx, 0.26, lz]} s={[0.07, 0.52, 0.07]} />)}
@@ -202,8 +202,8 @@ const Gate: React.FC<{f: number; sign: string}> = ({f, sign}) => (<group>
     <Glow c={[PINK, CYAN][i]} p={[0, 2.15, 0.24]} s={0.11 + 0.025 * Math.sin(f * 0.16 + i * 3)} />
     <Glow c={YE} p={[0, 1.55, 0.24]} s={0.09} /><Glow c={OR} p={[0, 0.95, 0.24]} s={0.09} />
   </group>)}
-  <B c={NAVY} p={[0, 1.86, -1.85]} s={[2.5, 0.48, 0.3]} />
-  <Sign text={sign} p={[-0.18, 1.84, -1.66]} w={1.08} h={0.4} bg={NAVY} fg={YE} />
+  <B c={NAVY} p={[0, 1.8, -1.85]} s={[2.5, 0.44, 0.3]} />
+  <Sign text={sign} p={[0, 1.78, -1.66]} w={0.8} h={0.32} bg={NAVY} fg={YE} />
   <Flags f={f} y={2.45} z={-1.6} /><Bulbs f={f} y={2.3} />
   {[-0.88, 0.88].map((x, i) => <group key={'gs' + i} position={[x, 0, -2.15]}>
     <Cone c={[PINK, CYAN][i]} p={[0, 1.55, 0]} s={[0.72, 0.4, 0.72]} />
@@ -219,7 +219,7 @@ const Road: React.FC<{f: number}> = ({f}) => (<group>
   {Array.from({length: 7}, (_, i) => <B key={i} c={YE} p={[-2.7 + i * 0.9, 0.04, -0.95]} s={[0.52, 0.025, 0.13]} />)}
   <B c="#f7f0e2" p={[0, 0.035, -0.18]} s={[6.4, 0.02, 0.1]} />
   {[-1.9, -1.05, -0.2, 0.65, 1.5].map((x, i) => <group key={'sky' + i} position={[x, 0, -2.45]}>
-    <B c={['#2a1e52', '#241a4a', '#32225e'][i % 3]} p={[0, 0.85 + (i % 3) * 0.22, 0]} s={[0.78, 1.7 + (i % 3) * 0.44, 0.3]} />
+    <B c={['#4a3690', '#3f2f80', '#5540a0'][i % 3]} p={[0, 0.85 + (i % 3) * 0.22, 0]} s={[0.78, 1.7 + (i % 3) * 0.44, 0.3]} />
     {Array.from({length: 6}, (_, k) => <Glow key={k} c={[YE, PINK, CYAN][k % 3]}
       p={[-0.22 + (k % 3) * 0.22, 0.55 + Math.floor(k / 3) * 0.55 + (i % 3) * 0.15, 0.18]} s={0.045} />)}
   </group>)}
@@ -229,8 +229,8 @@ const Road: React.FC<{f: number}> = ({f}) => (<group>
 /** parking area: painted bays + parked scooter shapes row */
 const ParkArea: React.FC<{f: number; sign?: string}> = ({f, sign}) => (<group>
   <Sky /><Floor />
-  <Tex id="wall-parkir" p={[0, 1.7, -2.55]} s={[8.4, 3.4]} draw={wallPaint('#241a52', CYAN, '#16103a')} />
-  {sign && <Sign text={sign} p={[0, 1.9, -2.1]} w={1.02} h={0.4} bg={OR_D} />}
+  <Tex id="wall-parkir" p={[0, 1.7, -2.55]} s={[8.4, 3.4]} draw={wallPaint('#44338a', CYAN, '#2c2260')} />
+  {sign && <Sign text={sign} p={[0, 1.82, -2.1]} w={0.9} h={0.36} bg={OR_D} />}
   {Array.from({length: 6}, (_, i) => <B key={'bay' + i} c="#f7f0e2" p={[-2.5 + i * 1.0, 0.035, -1.15]} s={[0.09, 0.02, 1.5]} />)}
   {[-1.6, -0.85, 0.95, 1.65].map((x, i) => <group key={i} position={[x, 0, -1.75]} rotation={[0, 0.5, 0]}>
     <Tor c="#16161c" p={[-0.34, 0.2, 0]} s={0.2} /><Tor c="#16161c" p={[0.36, 0.2, 0]} s={0.2} />
@@ -242,9 +242,9 @@ const ParkArea: React.FC<{f: number; sign?: string}> = ({f, sign}) => (<group>
 </group>);
 /** interior pos / desk for inserts */
 const PosRoom: React.FC<{f: number; sign: string}> = ({f, sign}) => (<group>
-  <Tex id="wall-pos" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#3a2a6e', OR, '#241a4a')} />
-  <Floor id="floor-plank-pos" draw={planks('#6a4a7a', '#573d66')} />
-  <Sign text={sign} p={[0, 1.88, -1.84]} w={1.2} h={0.4} bg={OR_D} fg={YE} />
+  <Tex id="wall-pos" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#5a44b0', OR, '#3a2c7a')} />
+  <Floor id="floor-plank-pos" draw={planks('#8a64a0', '#75548c')} />
+  <Sign text={sign} p={[0, 1.8, -1.84]} w={1.0} h={0.36} bg={OR_D} fg={YE} />
   {[-1.55, 1.55].map((x, i) => <group key={i} position={[x, 0, -1.5]}>
     {[0.85, 1.5, 2.15].map((y, k) => <B key={k} c={WOOD} p={[0, y, 0]} s={[1.3, 0.07, 0.5]} />)}
     {Array.from({length: 9}, (_, k) => <B key={'t' + k} c={[YE, PINK, CYAN][k % 3]}
@@ -259,7 +259,7 @@ const Book: React.FC<{p: V; extra?: boolean; r?: V}> = ({p, extra, r}) => (<grou
   <B c={OR_D} p={[0, 0, -0.045]} s={[1.14, 1.42, 0.06]} />
   <Tex id={extra ? 'book-extra' : 'book'} p={[0, 0, 0.01]} s={[1.04, 1.32]} draw={bookTex(!!extra)} basic />
 </group>);
-const Pencil: React.FC<{p: V; f: number}> = ({p, f}) => (<group position={[p[0] + Math.sin(f * 0.16) * 0.14, p[1] + Math.abs(Math.sin(f * 0.3)) * 0.05, p[2]]} rotation={[0, 0, -0.7 + Math.sin(f * 0.16) * 0.15]}>
+const Pencil: React.FC<{p: V; f: number}> = ({p, f}) => (<group position={[p[0] + Math.sin(f * 0.26) * 0.2, p[1] + Math.abs(Math.sin(f * 0.45)) * 0.08, p[2]]} rotation={[0, 0, -0.7 + Math.sin(f * 0.26) * 0.24]}>
   <C c={YE} p={[0, 0, 0]} s={[0.045, 0.62, 0.045]} />
   <Cone c="#f2d6bd" p={[0, -0.38, 0]} s={[0.045, 0.14, 0.045]} r={[Math.PI, 0, 0]} />
   <C c={PINK} p={[0, 0.34, 0]} s={[0.05, 0.09, 0.05]} />
@@ -268,28 +268,28 @@ const Pencil: React.FC<{p: V; f: number}> = ({p, f}) => (<group position={[p[0] 
 const SetScene: React.FC<{f: number}> = ({f}) => {
   const {name, t, lf} = shotAt(f);
   const ease = 1 - (1 - t) * (1 - t);
-  const wig = Math.sin(lf * 0.16);
+  const wig = Math.sin(lf * 0.24);
   switch (name) {
     case 'hookarah':
       return <group><Gate f={f} sign="PARKIR|PASAR MALAM" />
         <Whistle p={[0.38, 1.55 + Math.abs(Math.sin(lf * 0.3)) * 0.12, -0.15]} s={0.45} r={[0, 0, wig * 0.18]} />
-        <Sparkles f={f} c={[-0.35, 1.35, -0.2]} n={6} /><FgCones /></group>;
+        <Sparkles f={f} c={[-0.35, 1.35, -0.2]} n={9} /><FlyingPapers f={f} n={8} /><FgCones /></group>;
     case 'hookpluit':
       return <group><ParkArea f={f} sign="POS PARKIR" />
         <Whistle p={[0.38, 1.05 + Math.sin(lf * 0.2) * 0.05, -0.4]} s={1.15} r={[0, -0.15, wig * 0.12]} />
         <Ticket p={[0.72, 0.62, -0.55]} num="4713" s={0.55} r={[0, -0.2, 0.14]} />
-        <Coins f={f} cx={0.3} /><Sparkles f={f} c={[0.38, 1.3, -0.3]} n={9} /><FgCones /></group>;
+        <Coins f={f} cx={0.3} /><Sparkles f={f} c={[0.38, 1.3, -0.3]} n={11} /><FlyingPapers f={f} n={7} /><FgCones /></group>;
     case 'karcisECU':
       return <group><PosRoom f={f} sign="KARCIS AJAIB?" />
-        <Ticket p={[0, 1.08, -0.55]} num="4713" s={1.28} r={[0, wig * 0.06, wig * 0.05]} />
-        <Sparkles f={f} c={[0, 1.35, -0.3]} n={12} /><FgCones /></group>;
+        <Ticket p={[0, 1.08 + Math.abs(Math.sin(lf * 0.3)) * 0.07, -0.55]} num="4713" s={1.24} r={[0, wig * 0.14, wig * 0.11]} />
+        <Sparkles f={f} c={[0, 1.35, -0.3]} n={14} /><FlyingPapers f={f} n={8} /><FgCones /></group>;
     case 'jalankosong':
       return <group><Road f={f} />
-        <group position={[0.72, 0, -1.8]}><C c="#3a3550" p={[0, 0.85, 0]} s={[0.04, 1.7, 0.04]} />
-          <Sign text="PARKIR →" p={[0, 1.72, 0.03]} w={1.02} h={0.4} bg={CYAN} fg="#0a2a3a" /></group>
-        <FlyingPapers f={f} n={8} /><FgCones /></group>;
+        <group position={[0.24, 0, -1.8]}><C c="#3a3550" p={[0, 0.85, 0]} s={[0.04, 1.7, 0.04]} />
+          <Sign text="PARKIR →" p={[0, 1.66, 0.03]} w={0.88} h={0.36} bg={CYAN} fg="#0a2a3a" /></group>
+        <FlyingPapers f={f} n={12} /><Coins f={f} /><FgCones /></group>;
     case 'motordatang': {
-      const mx = -2.3 + ease * 2.75;
+      const mx = -2.9 + ease * 3.65;
       return <group><Road f={f} />
         <Glow c="#fff3c8" p={[mx + 0.62, 0.62, -0.72]} s={0.14} />
         {Array.from({length: 10}, (_, i) => { const u = (f * 0.03 + i / 10) % 1;
@@ -297,16 +297,16 @@ const SetScene: React.FC<{f: number}> = ({f}) => {
         <FlyingPapers f={f} n={6} /><FgCones /></group>; }
     case 'platECU':
       return <group><ParkArea f={f} />
-        <Plate p={[0.14, 0.98, -0.42]} text="B 4713 XY" s={1.02} r={[0, wig * 0.05, wig * 0.03]} />
-        <Sparkles f={f} c={[0, 1.25, -0.25]} n={11} /><Coins f={f} /><FgCones /></group>;
+        <Plate p={[0.3, 0.98 + Math.abs(Math.sin(lf * 0.3)) * 0.06, -0.42]} text="B 4713 XY" s={0.88} r={[0, wig * 0.12, wig * 0.08]} />
+        <Sparkles f={f} c={[0, 1.25, -0.25]} n={13} /><Coins f={f} /><FlyingPapers f={f} n={7} /><FgCones /></group>;
     case 'sobek':
       return <group><ParkArea f={f} sign="KARCIS" />
         <Ticket p={[-0.08, 1.5 + Math.abs(wig) * 0.14, 0.05]} num="4713" s={0.62} r={[0, 0, -0.25 + wig * 0.3]} />
-        <FlyingPapers f={f} n={9} cols={[YE, CREAM]} /><Coins f={f} /><FgCones /></group>;
+        <FlyingPapers f={f} n={13} cols={[YE, CREAM]} /><Coins f={f} /><FgCones /></group>;
     case 'mundur':
       return <group><ParkArea f={f} sign="MUNDUR!" />
         <ConeProp p={[-0.85, 0, -0.35]} /><ConeProp p={[0.95, 0, -0.4]} s={0.9} />
-        <Sparkles f={f} c={[0.4, 1.4, -0.3]} n={7} /><FgCones /></group>;
+        <Sparkles f={f} c={[0.4, 1.4, -0.3]} n={10} /><FlyingPapers f={f} n={9} /><FgCones /></group>;
     case 'teriak':
       return <group><Stalls f={f} sign="PASAR MALAM" />
         <group position={[0.02, 1.8 + Math.abs(Math.sin(lf * 0.28)) * 0.08, -0.55]} rotation={[0, 0, wig * 0.07]}>
@@ -314,7 +314,7 @@ const SetScene: React.FC<{f: number}> = ({f}) => {
           <Cone c="#ffffff" p={[-0.55, -0.32, -0.04]} s={[0.16, 0.34, 0.06]} r={[0, 0, 2.6]} />
           <Sign text="2088!" p={[0, 0, 0.05]} w={0.95} h={0.46} bg="#ffffff" fg="#c22a2a" />
         </group>
-        <Sparkles f={f} c={[-0.5, 1.6, -0.2]} n={9} /><FgCones /></group>;
+        <Sparkles f={f} c={[-0.5, 1.6, -0.2]} n={12} /><FlyingPapers f={f} n={8} /><FgCones /></group>;
     case 'ibuberhenti':
       return <group><Stalls f={f} sign="OBRAL!" signBg={CYAN} />
         <group position={[0.05, 0.66 + Math.abs(Math.sin(lf * 0.3)) * 0.08, 0.08]} rotation={[0, 0, 0.35 + wig * 0.12]}>
@@ -322,20 +322,20 @@ const SetScene: React.FC<{f: number}> = ({f}) => {
           <S c="#3f9a8c" p={[-0.1, 0.22, 0]} s={[0.15, 0.11, 0.15]} /><S c={OR} p={[0.11, 0.24, 0.05]} s={[0.12, 0.11, 0.12]} />
           <S c={PINK} p={[0, 0.3, -0.05]} s={[0.11, 0.1, 0.11]} />
         </group>
-        <FlyingPapers f={f} n={6} /><FgCones /></group>;
+        <FlyingPapers f={f} n={10} /><Coins f={f} /><FgCones /></group>;
     case 'antre':
       return <group><Road f={f} />
-        <Sign text="ANTRE!" p={[0.42, 1.98, -2.0]} w={0.92} h={0.42} bg={PINK} />
-        <FlyingPapers f={f} n={7} cols={[YE, CREAM]} /><FgCones /></group>;
+        <Sign text="ANTRE!" p={[0.05, 1.8, -2.0]} w={1.0} h={0.42} bg={PINK} />
+        <FlyingPapers f={f} n={12} cols={[YE, CREAM]} /><Coins f={f} /><FgCones /></group>;
     case 'dirigen':
       return <group><Gate f={f} sign="DIRIGEN PARKIR" />
         <Whistle p={[0.42, 1.85 + Math.abs(Math.sin(lf * 0.34)) * 0.16, 0.05]} s={0.6} r={[0, 0, wig * 0.35]} />
-        <Sparkles f={f} c={[0, 1.7, -0.2]} n={13} /><Coins f={f} /><FgCones /></group>;
+        <Sparkles f={f} c={[0, 1.7, -0.2]} n={15} /><Coins f={f} /><FlyingPapers f={f} n={10} /><FgCones /></group>;
     case 'warung':
       return <group>
-        <Tex id="wall-warung" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#4a2a3e', YE, '#2e1a28')} />
+        <Tex id="wall-warung" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#7a4460', YE, '#542e42')} />
         <Floor id="floor-plank-warung" draw={planks('#7a5230', '#654326')} />
-        <Sign text="WARUNG KOPI" p={[-0.2, 1.96, -1.84]} w={1.35} h={0.42} bg="#7a2f12" fg={YE} />
+        <Sign text="WARUNG KOPI" p={[0, 1.86, -1.84]} w={1.12} h={0.38} bg="#7a2f12" fg={YE} />
         <group position={[1.55, 0, -1.35]}>
           <B c={WOOD} p={[0, 0.55, 0]} s={[1.35, 0.1, 0.8]} />
           {[[-0.58, -0.3], [0.58, -0.3], [-0.58, 0.3], [0.58, 0.3]].map(([lx, lz], k) => <B key={k} c={WOOD_D} p={[lx, 0.27, lz]} s={[0.07, 0.54, 0.07]} />)}
@@ -350,68 +350,68 @@ const SetScene: React.FC<{f: number}> = ({f}) => {
         <Flags f={f} y={3.15} z={-1.5} /><FgCones /></group>;
     case 'baksotumpah':
       return <group>
-        <Tex id="wall-bakso" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#2e4a3e', YE, '#1e3229')} />
+        <Tex id="wall-bakso" p={[0, 2.05, -1.95]} s={[8.4, 4.1]} draw={wallPaint('#4a7a62', YE, '#345442')} />
         <Floor id="floor-plank-warung" draw={planks('#7a5230', '#654326')} />
-        <Sign text="BAKSO!" p={[0.15, 2.0, -1.84]} w={1.25} h={0.48} bg="#c22a2a" fg="#ffffff" />
+        <Sign text="BAKSO!" p={[0.18, 1.6, -1.84]} w={0.84} h={0.36} bg="#c22a2a" fg="#ffffff" />
         <group position={[-1.55, 0, -1.25]}>
           <B c="#3f9a8c" p={[0, 0.62, 0]} s={[1.1, 0.95, 0.72]} />
           <C c="#c8ced8" p={[0.1, 1.24, 0.12]} s={[0.36, 0.32, 0.36]} />
           <Steam p={[0.1, 1.45, 0.18]} f={f} big={1.5} />
         </group>
         {/* flying bowls + meatballs */}
-        {Array.from({length: 8}, (_, i) => { const u = (f * 0.018 + i / 8) % 1;
-          return <group key={i} position={[-0.5 + i * 0.24, 0.5 + Math.sin(u * Math.PI) * 1.25, 0.15 + (i % 3) * 0.16]} rotation={[f * 0.09 + i, 0, i]}>
+        {Array.from({length: 8}, (_, i) => { const u = (f * 0.03 + i / 8) % 1;
+          return <group key={i} position={[-0.5 + i * 0.24, 0.5 + Math.sin(u * Math.PI) * 1.25, 0.15 + (i % 3) * 0.16]} rotation={[f * 0.15 + i, 0, i]}>
             {i % 2 ? <C c={CREAM} p={[0, 0, 0]} s={[0.17, 0.11, 0.17]} /> : <S c="#8a5a3a" p={[0, 0, 0]} s={[0.11, 0.11, 0.11]} />}
           </group>; })}
         <C c="#e8c878" p={[0.1, 0.05, 0.45]} s={[0.65, 0.05, 0.45]} />
         <FgCones /></group>;
     case 'polisiantre':
       return <group><ParkArea f={f} sign="ANTRE DULU" />
-        <Sparkles f={f} c={[0.4, 1.5, -0.3]} n={7} /><FgCones /></group>;
+        <Sparkles f={f} c={[0.4, 1.5, -0.3]} n={10} /><FlyingPapers f={f} n={9} /><FgCones /></group>;
     case 'polisicatat':
       return <group><ParkArea f={f} />
         <Ticket p={[0.42, 1.0 + Math.sin(lf * 0.18) * 0.05, -0.45]} num="7777" s={0.78} r={[0, -0.12, wig * 0.06]} col={CYAN} />
         <Pencil p={[-0.05, 1.05, 0.02]} f={f} />
-        <Sparkles f={f} c={[0.42, 1.35, -0.3]} n={8} /><FgCones /></group>;
+        <Sparkles f={f} c={[0.42, 1.35, -0.3]} n={11} /><FlyingPapers f={f} n={7} /><FgCones /></group>;
     case 'nahurutan':
       return <group><Gate f={f} sign="URUTAN SAMA" />
-        {[-1.2, -0.15, 0.9].map((x, i) =>
-          <Sign key={i} text={String(i + 1)} p={[x, 1.88 + Math.sin(f * 0.14 + i * 2) * 0.06, -1.35]} w={0.42} h={0.42} bg={[PINK, CYAN, YE][i]} fg="#1b1440" />)}
-        <Sparkles f={f} c={[-0.7, 1.5, -0.2]} n={9} /><FgCones /></group>;
+        {[-0.92, -0.05, 0.82].map((x, i) =>
+          <Sign key={i} text={String(i + 1)} p={[x, 1.42 + Math.sin(f * 0.22 + i * 2) * 0.09, -1.35]} w={0.4} h={0.4} bg={[PINK, CYAN, YE][i]} fg="#1b1440" />)}
+        <Sparkles f={f} c={[-0.7, 1.5, -0.2]} n={12} /><FlyingPapers f={f} n={9} /><FgCones /></group>;
     case 'tiapmalam':
       return <group><Gate f={f} sign="TIAP MALAM" />
-        <group position={[1.35, 1.95, -1.7]}>
+        <group position={[1.02, 1.88, -1.7]}>
           <C c={CREAM} p={[0, 0, 0]} s={[0.42, 0.08, 0.42]} r={[Math.PI / 2, 0, 0]} />
           <B c="#1b1440" p={[0, 0.12, 0.06]} s={[0.05, 0.3, 0.03]} r={[0, 0, -f * 0.05]} />
           <B c="#c22a2a" p={[0.1, 0, 0.06]} s={[0.26, 0.045, 0.03]} r={[0, 0, -f * 0.3]} />
         </group>
-        <FlyingPapers f={f} n={8} /><FgCones /></group>;
+        <FlyingPapers f={f} n={12} /><Coins f={f} /><FgCones /></group>;
     case 'hafalECU':
       return <group><PosRoom f={f} sign="BUKU HAFALAN" />
-        <Book p={[0, 1.05, -0.55]} r={[0, wig * 0.05, wig * 0.03]} />
+        <Book p={[0, 1.05 + Math.abs(Math.sin(lf * 0.3)) * 0.06, -0.55]} r={[0, wig * 0.12, wig * 0.08]} />
         <Pencil p={[0.62, 1.15, -0.25]} f={f} />
         <Sparkles f={f} c={[0, 1.4, -0.3]} n={10} /><FgCones /></group>;
     case 'sakti':
       return <group><PosRoom f={f} sign="SAKTI?" />
         <Ticket p={[0.55, 1.35 + Math.abs(wig) * 0.12, -0.35]} num="2088" s={0.72} r={[0, -0.15, wig * 0.16]} />
-        <Sparkles f={f} c={[-0.4, 1.6, -0.2]} n={14} /><FgCones /></group>;
+        <Sparkles f={f} c={[-0.4, 1.6, -0.2]} n={16} /><FlyingPapers f={f} n={10} /><FgCones /></group>;
     case 'motorbaru':
       return <group><Road f={f} />
-        <Sign text="BARU?!" p={[-0.75, 2.02, -1.95]} w={1.15} h={0.48} bg={PINK} />
+        <Sign text="BARU?!" p={[-0.4, 1.9, -1.95]} w={1.0} h={0.42} bg={PINK} />
         <FlyingPapers f={f} n={8} cols={['#ffd9e8', CREAM]} /><FgCones /></group>;
     case 'paniklari':
       return <group><ParkArea f={f} />
-        <FlyingPapers f={f} n={16} cols={[YE, CREAM, PINK, CYAN]} />
+        <FlyingPapers f={f} n={20} cols={[YE, CREAM, PINK, CYAN]} />
         <Coins f={f} /><FgCones /></group>;
     case 'daftarbaru':
       return <group><PosRoom f={f} sign="DAFTAR BARU" />
-        <Book p={[0, 1.05, -0.55]} extra r={[0, wig * 0.05, wig * 0.03]} />
+        <Book p={[0, 1.05 + Math.abs(Math.sin(lf * 0.3)) * 0.06, -0.55]} extra r={[0, wig * 0.12, wig * 0.08]} />
         <Pencil p={[0.62, 0.85, -0.25]} f={f} />
         <Sparkles f={f} c={[0, 1.4, -0.3]} n={12} /><FgCones /></group>;
     case 'akhirpluit':
       return <group><Gate f={f} sign="PARKIR SAKTI" />
         <Whistle p={[0.45, 1.8 + Math.abs(Math.sin(lf * 0.32)) * 0.14, 0.05]} s={0.66} r={[0, 0, wig * 0.3]} />
-        <FlyingPapers f={f} n={14} cols={[PINK, YE, CYAN, OR]} />
+        <FlyingPapers f={f} n={18} cols={[PINK, YE, CYAN, OR]} />
         <Sparkles f={f} c={[0, 1.8, -0.2]} n={14} /><Coins f={f} /><FgCones /></group>;
     default:
       return <group><Sky /><Floor /></group>;

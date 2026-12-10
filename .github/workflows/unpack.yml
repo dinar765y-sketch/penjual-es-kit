@@ -14,9 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack the uploaded zip into the repo
         run: |
-          ls -la penjual-es-kit.zip
-          unzip -o penjual-es-kit.zip
-          rm penjual-es-kit.zip
+          ls -la penjual-es-kit-v2.zip
+          unzip -o penjual-es-kit-v2.zip
+          rm penjual-es-kit-v2.zip
           mkdir -p workflows-copy
           for f in .github/workflows/*.yml .github/workflows/*.yaml; do
             [ -e "$f" ] || continue
